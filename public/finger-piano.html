@@ -246,7 +246,7 @@
     <div class="card-title">🎛 Instrument Controls</div>
     <div class="controls-grid">
       <div class="ctrl">
-        <label>Scale / Key Layout</label>
+        <label for="scale-select">Scale / Key Layout</label>
         <select id="scale-select">
           <option value="major" selected>C Major (8 keys)</option>
           <option value="pentatonic">Pentatonic (5 keys)</option>
@@ -254,7 +254,7 @@
         </select>
       </div>
       <div class="ctrl">
-        <label>String Tone</label>
+        <label for="tone-select">String Tone</label>
         <select id="tone-select">
           <option value="warm" selected>Warm (nylon)</option>
           <option value="bright">Bright (steel)</option>
@@ -262,7 +262,7 @@
         </select>
       </div>
       <div class="ctrl">
-        <label>Volume: <strong id="volume-val">70%</strong></label>
+        <label for="volume-slider">Volume: <strong id="volume-val">70%</strong></label>
         <input type="range" id="volume-slider" min="0" max="100" value="70">
       </div>
     </div>

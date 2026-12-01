@@ -60,9 +60,11 @@ const seven = [0, 1, 2, 3, 4, 5, 6];
             <tbody>
                 {H.map((row, j) => (
                     <tr>
-                        <th scope="row">{j === 1 ? 'H' : ''}</th>
+                        {/* Only the middle row shows its label, like a printed matrix;
+                            every row still gets a name for screen readers. */}
+                        <th scope="row">{j === 1 ? <span aria-hidden="true">H</span> : null}<span class="dec-sr">H row {j + 1}</span></th>
                         {row.map((v, k) => <td><span class="dec-cell dec-cell--h" data-h={`${j},${k}`}>{v}</span></td>)}
-                        <th scope="row" class="dec-eq">{j === 1 ? 's' : ''}</th>
+                        <th scope="row" class="dec-eq">{j === 1 ? <span aria-hidden="true">s</span> : null}<span class="dec-sr">syndrome bit {j + 1}</span></th>
                         <td><span class="dec-cell dec-cell--syn" data-syn={j}>0</span></td>
                     </tr>
                 ))}
@@ -123,6 +125,7 @@ const seven = [0, 1, 2, 3, 4, 5, 6];
     .dec-scroll { overflow-x: auto; }
     .dec-table, .dec-h { border-collapse: separate; border-spacing: 5px; font-family: var(--font-mono); }
     .dec-h { margin-top: var(--space-4); }
+    .dec-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .dec-table caption, .dec-h caption { caption-side: top; text-align: left; margin: 0 0 4px 5px; }
 
     .dec-table th, .dec-h th {

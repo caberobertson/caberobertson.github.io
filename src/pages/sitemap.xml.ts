@@ -36,8 +36,10 @@ export const GET: APIRoute = async () => {
         // build.format is 'file', so index.astro is the site root.
         .map((r) => (r === 'index' ? '' : r));
 
+    // Same filter as projects/[...slug].astro's getStaticPaths: externalPage
+    // entries live at their own route, listOnly entries have no page at all.
     const projects = (await getCollection('projects'))
-        .filter((p) => !p.data.externalPage)
+        .filter((p) => !p.data.externalPage && !p.data.listOnly)
         .map((p) => `projects/${p.id}`);
 
     const notes = (await getCollection('notes'))

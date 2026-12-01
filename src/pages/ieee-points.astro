@@ -93,7 +93,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="panel reveal">
                     <h2>Setting up the Standings tab</h2>
                     <p class="section-sub" style="margin-bottom: 1rem;">After importing the three sheets above, add a fourth tab named <strong>Standings</strong> and list your current members in column A. These two formulas do the rest:</p>
-                    <div class="code-block">
+                    <div class="code-block" tabindex="0" role="region" aria-label="Standings tab formulas">
                         B2: =IF(COUNTIF(Officers!$A$2:$A,A2)&gt;0,"Yes","No")<br>
                         C2: =SUMIF('Points Log'!$B:$B,A2,'Points Log'!$D:$D)
                     </div>

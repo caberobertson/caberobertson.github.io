@@ -145,6 +145,10 @@
       transition: border-color .15s;
     }
     .upload-label:hover { border-color: var(--accent); }
+    /* The native file input inside is ~250px wide; let it wrap on phones
+       instead of pushing the page sideways. */
+    .upload-label { max-width: 100%; flex-wrap: wrap; }
+    .upload-label input { max-width: 100%; }
     #file-input { display: none; }
 
     /* ── Voice ── */
@@ -494,7 +498,7 @@
 
     <div class="controls-grid">
       <div class="ctrl">
-        <label>Caption font size</label>
+        <label for="font-size">Caption font size</label>
         <select id="font-size">
           <option value="10">10 pt</option>
           <option value="11">11 pt</option>
@@ -507,7 +511,7 @@
         </select>
       </div>
       <div class="ctrl">
-        <label>Caption font</label>
+        <label for="font-family">Caption font</label>
         <select id="font-family">
           <option>Calibri</option>
           <option>Arial</option>

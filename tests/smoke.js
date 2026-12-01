@@ -327,6 +327,29 @@ for (const page of pages) {
     window.close();
 }
 
+// The sitemap is generated from the collections independently of the routes,
+// so the two can drift: every URL it advertises must be a page that was built,
+// and no page that says noindex may be advertised.
+{
+    const xml = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+    const errs = [];
+    for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const rel = new URL(loc).pathname.replace(/^\//, '') || 'index.html';
+        const file = path.join(root, rel);
+        if (!fs.existsSync(file)) {
+            errs.push(`${loc} is in the sitemap but was not built`);
+        } else if (/<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(file, 'utf8'))) {
+            errs.push(`${loc} is in the sitemap but is noindex`);
+        }
+    }
+    if (errs.length) {
+        console.log('FAIL sitemap.xml:\n  - ' + errs.join('\n  - '));
+        failures++;
+    } else {
+        console.log('PASS sitemap.xml');
+    }
+}
+
 if (failures) {
     console.error(`\n${failures} page(s) failed the smoke test.`);
     process.exit(1);

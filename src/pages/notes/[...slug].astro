@@ -107,7 +107,10 @@ const schema = graph(
     .note-prose li::marker { color: var(--accent); }
 
     .note-prose pre {
-        background: var(--bg);
+        /* !important because Shiki writes its theme's dark background as an
+           inline style, which otherwise wins. With the code text following
+           --ink, the light theme rendered dark ink on that dark box. */
+        background: var(--bg) !important;
         border: 1px solid var(--line);
         border-left: 2px solid var(--accent);
         padding: var(--space-4);
