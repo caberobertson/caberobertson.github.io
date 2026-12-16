@@ -11,6 +11,7 @@ tags: [EEG, Dry Electrodes, BCI, Signal Processing, Materials, Additive Manufact
 metrics:
   - { value: "5", label: "person team led across four disciplines" }
   - { value: "7", label: "electrode parameters benchmarked against the incumbent" }
+  - { value: "10", label: "design concepts, down-selected by weighted scoring" }
   - { value: "IRB", label: "human-subjects protocol authored" }
 artifacts: []
 lab: eeg
@@ -52,14 +53,18 @@ noise, frequency response, shielding, and durability**. Materials work centers
 on human-safe conductive silicones and plastic-embedded silicone methods, with
 SLA and FDM printing for the substrate.
 
+Before anything was built, I wrote the requirements matrix, the test plan, and
+the risk register, and the design was chosen from **ten concepts** by weighted
+scoring against those requirements.
+
 Bench numbers alone would not settle whether the electrode is actually usable,
-so the team is also building a proof-of-concept BCI that steers a
-remote-control car through a maze, and running it on both the new and the
+so the team is also building a proof-of-concept BCI that steers an **electric
+wheelchair using eye-movement signals**, and running it on both the new and the
 incumbent electrodes. The comparison is the point: the same task, the same
 pipeline, one variable changed.
 
 ## Where it stands
 
-In progress. The team is assembled and the benchmark plan is set, but no
-measurements are published here yet, and the electrode design is not frozen.
-Results go on this page when there are results, not before.
+In progress. The team is assembled, the test plan is written, and a design has
+been selected, but no measurements are published here yet. Results go on this
+page when there are results, not before.
