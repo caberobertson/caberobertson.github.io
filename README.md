@@ -1,6 +1,6 @@
 # caberobertson.github.io
 
-Personal engineering portfolio of **Cabe Robertson**, Electrical Engineering student at New Mexico State University (Communications & Signal Processing), IEEE NMSU Student Chapter Vice President.
+Personal engineering portfolio of **Cabe Robertson**, Electrical Engineering student at New Mexico State University (Communications & Signal Processing), Chair of the IEEE NMSU Student Chapter.
 
 **Live site:** https://caberobertson.github.io
 

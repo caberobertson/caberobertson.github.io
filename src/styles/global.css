@@ -450,6 +450,14 @@ main { flex: 1 0 auto; padding-bottom: 4rem; }
 
 .log-head h2 { font-size: 1.15rem; }
 
+/* One organisation, more than one title: the progression under the heading. */
+.log-roles {
+    margin: 4px 0 0;
+    font-family: var(--font-mono);
+    font-size: max(10.5px, 0.74rem);
+    color: var(--muted);
+}
+
 .log-date {
     font-family: var(--font-mono);
     font-size: max(10.5px, 0.74rem);
