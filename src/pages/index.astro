@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroScan from '../components/HeroScan.astro';
 import FlagshipVideo from '../components/FlagshipVideo.astro';
-import LabTeaser from '../components/LabTeaser.astro';
 
 // Person schema, carried over verbatim from the hand-written site.
 const personSchema = {
@@ -62,7 +61,7 @@ const personSchema = {
 
         <!-- At a glance. Directly under the hero: this is the section that says
              what I have done, so it is the second thing a reader meets, ahead
-             of the demo and the Lab. Five bullets, one per strand. The design
+             of the demo. Five bullets, one per strand. The design
              of experiments and channel-decoding lines that used to sit here
              are on the Experience and Projects pages. -->
         <section class="section">
@@ -92,14 +91,11 @@ const personSchema = {
 
         <FlagshipVideo index="02" />
 
-        <!-- Four runnable models, one per project. -->
-        <LabTeaser index="03" />
-
         <!-- About + Education -->
         <section class="section">
             <div class="container">
                 <div class="section-head reveal">
-                    <span class="section-index">04</span>
+                    <span class="section-index">03</span>
                     <h2 class="section-title">About Me</h2>
                 </div>
                 <div class="grid-2 about-grid">
@@ -192,7 +188,7 @@ const personSchema = {
         <section class="section">
             <div class="container">
                 <div class="section-head reveal">
-                    <span class="section-index">05</span>
+                    <span class="section-index">04</span>
                     <h2 class="section-title">Where to Go Next</h2>
                 </div>
                 <p class="section-sub reveal">Short on time? Each page below stands on its own.</p>

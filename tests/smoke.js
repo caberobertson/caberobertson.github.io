@@ -277,7 +277,9 @@ for (const page of pages) {
         if (!/ITAR/.test(doc.querySelector('.scan-facts')?.textContent || '')) errs.push('eligibility line missing from hero');
         // The hero is the scan strip and nothing else: no widget beside the name.
         if (doc.querySelector('.hero-scan canvas, .hero-scan button')) errs.push('the hero should hold no interactive widget');
-        if (doc.querySelectorAll('.teaser-card').length !== 4) errs.push('home page should link to all four labs');
+        // The Lab has its own page and nav tab. It is deliberately not on the
+        // front page, which stays a scan.
+        if (doc.querySelector('main a[href^="/lab.html"]')) errs.push('the Lab belongs on its own page, not the home page');
         // The front page is a scan, not a biography. The summary comes
         // straight after the hero, stays short, and About is one paragraph;
         // anything longer belongs on the Experience page.
