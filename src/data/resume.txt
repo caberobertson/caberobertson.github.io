@@ -5,29 +5,11 @@ Pursuing a Summer 2027 electrical engineering internship in hardware, embedded s
 EDUCATION
 New Mexico State University - Las Cruces, NM Expected December 2027
 Bachelor of Science in Electrical Engineering (Communications and Signal Processing Concentration)
-Relevant Coursework: DC Circuits, AC Circuits, Computer Organization (VHDL), Electronics I (Spring 2027), Signals and Systems I
 SKILLS
-HARDWARE & CAD: EAGLE (Schematic, PCB Layout), Component Selection, BLDC Motors, PWM Motor Control, Fusion 360, AutoCAD
-TEST & LAB: Oscilloscope, DMM, Power Supply, Function Generator, Spectrum Analyzer, Logic Analyzer, Soldering
-EMBEDDED: ESP32 Firmware (C), I2C (Register Burst Reads), BLE, IMU Sensors, Sensor Calibration, VHDL (ModelSim)
-SOFTWARE & AI: Python (Test Automation, Data Analysis), C++, MATLAB, Git, Claude API, Claude Code, NVIDIA Isaac Sim
-LANGUAGE: English (Native), Spanish (Native)
-PROJECTS
-CrashGuard, (ESP32, MPU6050, Python, Flask, Claude API, Claude Code) IEEE MYOSA 6.0 Master Award (1st Place)
-Built a vehicle crash detector that places an automatic emergency call, where an LLM voice agent relays crash location and details
-Programmed ESP32 firmware that samples the IMU at 100 Hz, calibrates the gravity vector at boot, and flags impacts above 5.0 g, with a live
-phone dashboard for cancel and status
-Isolated the root cause of a fault to the vendor sensor library clipping crash level readings, then wrote direct I2C burst reads and corrected the
-accelerometer scale factor to recover the full data range
-Wrote a 46 test automated suite spanning BLE, the Flask call server, and Twilio calls to verify the detection chain and eliminate false triggers
-Won the IEEE MYOSA 6.0 Master Award (1st place) over 225+ ideas from 17 countries, with a live demo at IEEE SENSORS 2026 in Rotterdam
-Low-Cost EEG Electrode for Brain-Computer Interfaces, (NeuroPawn Biotechnologies) Team Lead, 5-Person Team
-Designing and bench testing a low-cost dry EEG electrode, benchmarking contact impedance, contact area, DC offset, noise, frequency
-response, shielding, and durability against the incumbent commercial electrode
-Built the requirements matrix, test plan, and risk register, then selected the design from 10 concepts through weighted scoring
-Building a proof-of-concept brain-computer interface that uses the electrodes to steer an electric wheelchair with eye-movement signals,
-comparing performance between the new and incumbent designs
-Initiated the industry partnership and authored the project proposal and the IRB protocol governing human subjects testing
+HARDWARE: EAGLE (Schematic, PCB Layout), Soldering, BLDC Motors, PWM Motor Control, Fusion 360, AutoCAD
+TEST: Oscilloscope, DMM, Power Supply, Function Generator, Logic Analyzer, Spectrum Analyzer
+EMBEDDED & SOFTWARE: ESP32 Firmware (C, C++), I2C, BLE, VHDL, Python, MATLAB, Git, Claude API, NVIDIA Isaac Sim
+LANGUAGES: English (Native), Spanish (Native)
 PROFESSIONAL EXPERIENCE
 Electrical Engineering Intern, Emerging Technology Ventures (ETV America) - Las Cruces, NM Jul 2026 - Present
 Generating synthetic satellite meteoroid damage data in NVIDIA Isaac Sim to train ETV's autonomous inspection and maintenance model
@@ -47,6 +29,22 @@ Hardware Engineering Intern, Syndetix Incorporated - Las Cruces, NM Apr 2025 - A
 Conducted RF range tests of a communication disrupting device, measuring long and short range performance across its frequency coverage
 Built a $219, easily produced demonstration kit presenting the device's capabilities to law enforcement and defense agencies
 Formulated an in-depth user manual for a new product, guiding customers on proper handling and set up of the device for missions or training
+PROJECTS
+CrashGuard, (ESP32, MPU6050, Python, Flask, Claude API, Claude Code) IEEE MYOSA 6.0 Master Award (1st Place)
+Built a vehicle crash detector that places an automatic emergency call, where an LLM voice agent relays crash location and details
+Programmed ESP32 firmware that samples the IMU at 100 Hz, calibrates the gravity vector at boot, and flags impacts above 5.0 g, with a live
+phone dashboard for cancel and status
+Fixed false 14 to 17 g readings on a still board by replacing the vendor library's read functions with a direct six-byte I2C burst read scaled from
+the datasheet
+Wrote a 44 check Python test suite that runs the full emergency call path offline, from crash trigger to phone dashboard to Twilio call
+Won the IEEE MYOSA 6.0 Master Award (1st place) over 225+ ideas from 17 countries, with a live demo at IEEE SENSORS 2026 in Rotterdam
+Low-Cost EEG Electrode for Brain-Computer Interfaces, (NeuroPawn Biotechnologies) Team Lead, 5-Person Team
+Designing and bench testing a low-cost dry EEG electrode, benchmarking contact impedance, contact area, DC offset, noise, frequency
+response, shielding, and durability against the incumbent commercial electrode
+Built the requirements matrix, test plan, and risk register, then selected the design from 10 concepts through weighted scoring
+Building a proof-of-concept brain-computer interface that uses the electrodes to steer an electric wheelchair with eye-movement signals,
+comparing performance between the new and incumbent designs
+Initiated the industry partnership and authored the project proposal and the IRB protocol governing human subjects testing
 LEADERSHIP
 Chair (previously Vice President), IEEE NMSU Chapter Oct 2024 - Present
 Grew active membership from 10 to over 40 students, leading the turnaround that earned NMSU's Most Improved Student Organization Award

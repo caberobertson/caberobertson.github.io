@@ -86,7 +86,7 @@ const schema = graph(
                         <li><strong>Architected the tech stack.</strong> Defined the full signal-to-action chain end to end (on-vehicle sensing, the BLE link to a phone with its Wi-Fi HTTP fallback, the Flask call server and dashboard, and the Twilio voice interface), resolving the threading and timeout failures that blocked reliable real-time dispatch.</li>
                         <li><strong>Led the team.</strong> Coordinated four engineers across firmware, host software, and demo preparation, keeping the subsystems integrating cleanly against the competition deadline.</li>
                         <li><strong>Led the testing effort.</strong> Drove the work of getting accurate results rather than plausible ones: tracing the vendor library's sensor readings to their source, calibrating the gravity vector, and tuning the threshold and confirmation window so ordinary handling cannot raise an alert.</li>
-                        <li><strong>Built the automated test suite.</strong> Constructed 46 automated tests across the BLE link, the Flask call server, and the Twilio voice interface to verify the detection chain and eliminate false triggers.</li>
+                        <li><strong>Built the automated test suite.</strong> Wrote a 44-check Python test suite that runs the full emergency call path offline, from the crash trigger to the phone dashboard to the Twilio call.</li>
                     </ul>
                 </article>
 
