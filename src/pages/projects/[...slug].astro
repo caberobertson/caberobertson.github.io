@@ -2,11 +2,6 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectFigure from '../../components/ProjectFigure.astro';
-import SdgLab from '../../components/lab/SdgLab.astro';
-import DecoderLab from '../../components/lab/DecoderLab.astro';
-import EegLab from '../../components/lab/EegLab.astro';
-import ImpactLab from '../../components/lab/ImpactLab.astro';
-import CallLab from '../../components/lab/CallLab.astro';
 import { PERSON_REF, breadcrumbs, graph } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -25,12 +20,6 @@ const { Content } = await render(entry);
 
 const statusLabel = { active: 'In progress', complete: 'Complete', archived: 'Archived' }[d.status];
 
-// Build-log entries that argue a decision made on this project. Matched on the
-// note's projectHref so the link can only exist where the note actually points.
-const here = `/projects/${entry.id}.html`;
-const notes = (await getCollection('notes'))
-    .filter((n) => !n.data.draft && n.data.projectHref === here)
-    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const schema = graph(
     {
         '@type': 'CreativeWork',
@@ -107,32 +96,9 @@ const schema = graph(
 
                 {d.figure !== 'none' && <ProjectFigure kind={d.figure} data={d.figureData} />}
 
-                {/* The project as a model that runs, ahead of the write-up
-                    that explains it. One id for all four, so "#model" is a
-                    stable anchor on any project page that has one. */}
-                {d.lab === 'sdg' && <SdgLab id="model" embedded />}
-                {d.lab === 'decoder' && <DecoderLab id="model" embedded />}
-                {d.lab === 'eeg' && <EegLab id="model" embedded />}
-                {d.lab === 'impact' && <ImpactLab id="model" embedded />}
-                {d.lab === 'call' && <CallLab id="model" embedded />}
-
                 <article class="panel project-body reveal">
                     <Content />
                 </article>
-
-                {notes.length > 0 && (
-                    <section class="related-notes reveal">
-                        <h2 class="related-title">From the build log</h2>
-                        <ul>
-                            {notes.map((n) => (
-                                <li>
-                                    <a href={`/notes/${n.id}.html`}>{n.data.title}</a>
-                                    <span>{n.data.summary}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
             </div>
         </section>
     </main>
@@ -148,7 +114,7 @@ const schema = graph(
         border-top: 1px solid var(--line);
     }
 
-    .project-body > :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: none; }
+    .project-body > h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
     .project-body p { color: var(--ink-dim); }
     .project-body strong { color: var(--ink); font-weight: 600; }
     .project-body ul { padding-left: 1.1rem; }

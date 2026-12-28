@@ -49,11 +49,6 @@ const projects = defineCollection({
             .default('none'),
         figureData: z.record(z.string(), z.any()).optional(),
         /**
-         * Interactive model rendered on the project page, from
-         * src/components/lab. The same four appear together on /lab.html.
-         */
-        lab: z.enum(['call', 'impact', 'sdg', 'decoder', 'eeg']).optional(),
-        /**
          * Listed on the projects index without a detail page. For work that is
          * real but where the record is a single line: a page padded out to
          * look like a write-up would be invention.
@@ -66,27 +61,4 @@ const projects = defineCollection({
     }),
 });
 
-/**
- * Build log.
- *
- * Short engineering notes: one decision, the evidence behind it, and what it
- * cost to get wrong. Every entry has to point back at the project page whose
- * numbers it is discussing, so a note can never drift away from the record.
- */
-const notes = defineCollection({
-    loader: glob({ base: './src/content/notes', pattern: '**/*.md' }),
-    schema: z.object({
-        title: z.string(),
-        /** The claim the note argues, in one line. Shown in the index. */
-        summary: z.string(),
-        /** ISO date. Coerced so YAML 2026-03-04 and "2026-03-04" both work. */
-        date: z.coerce.date(),
-        tags: z.array(z.string()).min(1),
-        /** Slug of the project this note belongs to. Enforces traceability. */
-        project: z.string(),
-        projectHref: z.string(),
-        draft: z.boolean().default(false),
-    }),
-});
-
-export const collections = { projects, notes };
+export const collections = { projects };

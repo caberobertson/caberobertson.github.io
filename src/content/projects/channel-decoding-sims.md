@@ -12,7 +12,6 @@ metrics:
   - { value: "7 months", label: "independent research, reporting to the PI" }
   - { value: "Multi-hour", label: "experiment runs, automated end to end" }
 artifacts: []
-lab: decoder
 figure: images
 figureData:
   caption: "Publication-quality figures produced by the automated MATLAB pipeline."

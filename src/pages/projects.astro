@@ -125,12 +125,6 @@ const groups = [
                                                             Read the write-up
                                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                                                         </span>
-                                                        {p.data.lab && (
-                                                            <span class="proj-lab">
-                                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg>
-                                                                Interactive model inside
-                                                            </span>
-                                                        )}
                                                     </span>
                                                 )}
                                             </span>
@@ -234,20 +228,6 @@ const groups = [
     .proj-cta svg { width: 13px; height: 13px; transition: transform 0.2s var(--ease-out); }
 
     .proj-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--space-4); }
-
-    .proj-lab {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-family: var(--font-mono);
-        font-size: max(10.5px, 0.7rem);
-        letter-spacing: 0.4px;
-        color: var(--ink);
-        border: 1px solid var(--accent);
-        padding: 2px 8px;
-    }
-
-    .proj-lab svg { width: 8px; height: 8px; color: var(--accent); }
 
     /* A row with no page behind it: no hover, no chevron, nothing that
        promises a destination. */

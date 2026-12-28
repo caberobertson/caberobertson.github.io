@@ -42,20 +42,6 @@ export const OG_CARDS: OgCard[] = [
         facts: ['5.0 g dynamic trigger', '100 Hz sampling', '10 s cancel window'],
     },
     {
-        slug: 'lab',
-        kicker: 'Lab',
-        title: 'Four projects you can run',
-        subtitle: 'Interactive models built from my own work, each with a guided exercise and unit tests behind it.',
-        facts: ['Crash to call', 'Synthetic data', 'Syndrome decoder', 'EEG filters'],
-    },
-    {
-        slug: 'notes',
-        kicker: 'Build Log',
-        title: 'One decision per entry',
-        subtitle: 'What I got wrong, the evidence that showed it, and what replaced it.',
-        facts: ['Sensor calibration', 'Detection thresholds', 'Field test'],
-    },
-    {
         slug: 'experience',
         kicker: 'Experience',
         title: 'Four engineering roles',

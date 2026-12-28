@@ -296,10 +296,14 @@
 
 /* "Where to go next" cards */
 .jump-grid {
+    /* Four cards: one, two or four across, never three and a stray. */
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    grid-template-columns: 1fr;
     gap: 14px;
 }
+
+@media (min-width: 560px) { .jump-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 940px) { .jump-grid { grid-template-columns: repeat(4, 1fr); } }
 
 .jump-card {
     display: block;
@@ -418,39 +422,11 @@
     .scan-metric:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
 }
 
-/* ---------- Build-log crossrefs ----------
-   Rendered on project pages and on the hand-authored CrashGuard page, so the
-   rules live here rather than scoped to either template. */
-.related-notes { margin-top: var(--space-6); }
-
-.related-title {
-    font-family: var(--font-mono);
-    font-size: max(10.5px, 0.74rem);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 var(--space-3);
-}
-
-.related-notes ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-
-.related-notes li {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: var(--space-4) 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.related-notes li a { color: var(--ink); font-weight: 600; text-decoration: none; }
-.related-notes li a:hover { color: var(--accent); }
-.related-notes li span { color: var(--ink-dim); font-size: 0.92rem; }
-
 /* ---------- Row affordances ----------
    List rows that link somewhere carry a persistent call to action and a
    chevron. Relying on a hover background alone meant the rows read as static
-   text, and on touch there is no hover state at all. Shared by the project
-   list and the build log. */
+   text, and on touch there is no hover state at all. Used by the project
+   list. */
 .proj-cta {
     display: inline-flex;
     align-items: center;

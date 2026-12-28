@@ -19,8 +19,8 @@ const EXCLUDED = new Set([
 /** Rough priority by depth and role. Search engines treat this as a hint. */
 const priorityFor = (route: string) => {
     if (route === '') return '1.0';
-    if (['projects', 'experience', 'crashguard', 'notes'].includes(route)) return '0.9';
-    if (route.startsWith('projects/') || route.startsWith('notes/')) return '0.8';
+    if (['projects', 'experience', 'crashguard'].includes(route)) return '0.9';
+    if (route.startsWith('projects/')) return '0.8';
     return '0.7';
 };
 
@@ -40,11 +40,7 @@ export const GET: APIRoute = async () => {
         .filter((p) => !p.data.externalPage)
         .map((p) => `projects/${p.id}`);
 
-    const notes = (await getCollection('notes'))
-        .filter((n) => !n.data.draft)
-        .map((n) => `notes/${n.id}`);
-
-    const routes = [...new Set([...staticRoutes, ...projects, ...notes])].sort();
+    const routes = [...new Set([...staticRoutes, ...projects])].sort();
 
     const urls = routes
         .map((r) => {

@@ -29,7 +29,6 @@ const toText = (src: string) =>
 
 export const GET: APIRoute = async () => {
     const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-    const notes = (await getCollection('notes')).filter((n) => !n.data.draft);
 
     const sections: string[] = [];
     sections.push(`## Experience page\n${toText(experienceSrc)}`);
@@ -54,9 +53,6 @@ export const GET: APIRoute = async () => {
         );
     }
     sections.push(`## CrashGuard full write-up\n${toText(crashguardSrc)}`);
-    for (const n of notes) {
-        sections.push(`## Build log: ${n.data.title}\n${n.data.summary}\n${n.body ?? ''}`);
-    }
 
     return new Response(JSON.stringify({ resume: resumeText.trim(), site: sections.join('\n\n') }), {
         headers: { 'Content-Type': 'application/json' },

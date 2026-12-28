@@ -14,7 +14,6 @@ metrics:
   - { value: "10", label: "design concepts, down-selected by weighted scoring" }
   - { value: "IRB", label: "human-subjects protocol authored" }
 artifacts: []
-lab: eeg
 figure: image
 figureData:
   caption: "Capstone meet and greet, recruiting the team and running the NeuroPawn headset live at the poster."

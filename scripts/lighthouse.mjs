@@ -2,7 +2,7 @@
  * Lighthouse run against the built site.
  *
  *   npm run build && npm run lighthouse
- *   npm run lighthouse -- /projects.html /notes.html      # specific pages
+ *   npm run lighthouse -- /projects.html /skills.html     # specific pages
  *   RUNS=5 npm run lighthouse                             # median of N
  *
  * Lighthouse is not a dependency: it pulls ~100 packages and is a local
@@ -121,12 +121,10 @@ const pages = process.argv.slice(2).length
     : [
           '/index.html',
           '/projects.html',
-          '/notes.html',
           '/crashguard.html',
           '/experience.html',
           '/skills.html',
           '/contact.html',
-          '/notes/vendor-library-was-wrong.html',
           '/projects/rf-jamming-demonstrator.html',
       ];
 
