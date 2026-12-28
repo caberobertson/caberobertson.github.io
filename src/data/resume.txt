@@ -12,6 +12,7 @@ EMBEDDED & SOFTWARE: ESP32 Firmware (C, C++), I2C, BLE, VHDL, Python, MATLAB, Gi
 LANGUAGES: English (Native), Spanish (Native)
 PROFESSIONAL EXPERIENCE
 Electrical Engineering Intern, Emerging Technology Ventures (ETV America) - Las Cruces, NM Jul 2026 - Present
+Annotating a 4,300+ image meteoroid damage dataset in Supervisely, marking central pit, impact, shatter zone, and damage extent
 Generating synthetic satellite meteoroid damage data in NVIDIA Isaac Sim to train ETV's autonomous inspection and maintenance model
 Co-authored a 30 page NASA SBIR/STTR proposal pursuing a $2.5 million award for an autonomous on-orbit inspection and repair system
 Preparing ETV's AI/ML pitch for the U.S. Army xTech competition at CES 2027
