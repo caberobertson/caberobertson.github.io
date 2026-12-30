@@ -1,9 +1,9 @@
 Cabe Robertson
 caberobertson@gmail.com | 575-644-4703 | caberobertson.github.io
 OBJECTIVE
-Pursuing a Summer 2027 electrical engineering internship in hardware, embedded systems, test, and AI-enabled devices
+Pursuing a Summer 2027 electrical engineering internship in hardware, embedded systems, test, or AI-enabled devices
 EDUCATION
-New Mexico State University - Las Cruces, NM Expected December 2027
+New Mexico State University - Las Cruces, NM Expected May 2028
 Bachelor of Science in Electrical Engineering (Communications and Signal Processing Concentration)
 SKILLS
 HARDWARE: EAGLE (Schematic, PCB Layout), Soldering, BLDC Motors, PWM Motor Control, Fusion 360, AutoCAD
@@ -31,7 +31,7 @@ Conducted RF range tests of a communication disrupting device, measuring long an
 Built a $219, easily produced demonstration kit presenting the device's capabilities to law enforcement and defense agencies
 Formulated an in-depth user manual for a new product, guiding customers on proper handling and set up of the device for missions or training
 PROJECTS
-CrashGuard, (ESP32, MPU6050, Python, Flask, Claude API, Claude Code) IEEE MYOSA 6.0 Master Award (1st Place)
+CrashGuard: Vehicle Crash Detection and Alert System, (ESP32, Python, Flask, Claude API) IEEE MYOSA 6.0 Master Award (1st Place)
 Built a vehicle crash detector that places an automatic emergency call, where an LLM voice agent relays crash location and details
 Programmed ESP32 firmware that samples the IMU at 100 Hz, calibrates the gravity vector at boot, and flags impacts above 5.0 g, with a live
 phone dashboard for cancel and status

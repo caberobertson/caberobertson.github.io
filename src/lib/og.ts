@@ -25,7 +25,7 @@ export const OG_CARDS: OgCard[] = [
         kicker: 'Electrical Engineering',
         title: 'Cabe Robertson',
         subtitle: 'RF, embedded, sensor fusion and simulation. Seeking a Summer 2027 internship.',
-        facts: ['1st place, IEEE MYOSA 6.0', 'U.S. Person, ITAR/EAR eligible', 'Grad Dec 2027'],
+        facts: ['1st place, IEEE MYOSA 6.0', 'U.S. Person, ITAR/EAR eligible', 'Grad May 2028'],
     },
     {
         slug: 'projects',
