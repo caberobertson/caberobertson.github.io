@@ -8,67 +8,87 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     ogTitle="Contact | Cabe Robertson"
     ogDescription="Let's connect. Actively seeking internship and co-op roles."
     ogCard="contact"
+    footerCta={false}
 >
-<main id="main">
-        <section class="section centered">
-            <div class="container">
-                <div class="section-head reveal in">
-                    <span class="section-index">01</span>
-                    <h1 class="section-title">Let's Connect</h1>
-                </div>
-                <p class="section-sub reveal in">I am actively seeking a <strong>Summer 2027 internship</strong> in RF, embedded, and mission systems hardware. Whether you have an opportunity or just want to chat engineering, I'd love to hear from you.</p>
-
-                <div class="chip-row reveal" style="justify-content:center">
-                    <span class="chip"><strong>U.S. Person</strong>, ITAR/EAR eligible</span>
-                    <span class="chip">Eligible for U.S. security clearance</span>
-                    <span class="chip">Open to relocation</span>
-                    <span class="chip">Typical reply within 24h</span>
-                </div>
-
-                <div class="contact-list">
-                    <div class="contact-row reveal">
-                        <span class="row-index" aria-hidden="true">01</span>
-                        <div class="row-text">
-                            <span class="label">Email</span>
-                            <p class="row-value"><a href="mailto:caberobertson@gmail.com">caberobertson@gmail.com</a></p>
-                        </div>
-                        <button type="button" class="copy-chip" data-copy="caberobertson@gmail.com" aria-label="Copy email address">copy</button>
-                    </div>
-
-                    <div class="contact-row reveal" data-delay="1">
-                        <span class="row-index" aria-hidden="true">02</span>
-                        <div class="row-text">
-                            <span class="label">Phone</span>
-                            <p class="row-value">575-644-4703</p>
-                        </div>
-                        <button type="button" class="copy-chip" data-copy="575-644-4703" aria-label="Copy phone number">copy</button>
-                    </div>
-
-                    <div class="contact-row reveal" data-delay="2">
-                        <span class="row-index" aria-hidden="true">03</span>
-                        <div class="row-text">
-                            <span class="label">Location</span>
-                            <p class="row-value">Las Cruces, NM (open to relocation)</p>
-                        </div>
-                    </div>
-
-                    <a href="https://www.linkedin.com/in/caberobertson/" target="_blank" rel="noopener" class="contact-row is-link reveal" data-delay="3">
-                        <span class="row-index" aria-hidden="true">04</span>
-                        <div class="row-text">
-                            <span class="label">Network</span>
-                            <p class="row-value">Connect on LinkedIn</p>
-                        </div>
-                    </a>
-
-                    <a href="/Cabe_Robertson_Resume.pdf" target="_blank" class="contact-row is-link reveal" data-delay="3">
-                        <span class="row-index" aria-hidden="true">05</span>
-                        <div class="row-text">
-                            <span class="label">Resume</span>
-                            <p class="row-value">Download one-page PDF</p>
-                        </div>
-                    </a>
-                </div>
+<main id="main" class="contact">
+    <div class="container contact-grid">
+        <div class="contact-copy">
+            <div class="page-head">
+                <h1>Let's connect</h1>
+                <p class="lead">I am actively seeking a <strong>Summer 2027 internship</strong> in RF, embedded, and mission systems hardware. Whether you have an opportunity or just want to chat engineering, I'd love to hear from you.</p>
             </div>
-        </section>
-    </main>
+
+            <ul class="contact-list">
+                <li class="contact-row">
+                    <div>
+                        <p class="contact-label">Email</p>
+                        <p class="contact-value"><a href="mailto:caberobertson@gmail.com">caberobertson@gmail.com</a></p>
+                    </div>
+                    <button type="button" class="copy-chip" data-copy="caberobertson@gmail.com" aria-label="Copy email address">Copy</button>
+                </li>
+                <li class="contact-row">
+                    <div>
+                        <p class="contact-label">Phone</p>
+                        <p class="contact-value"><a href="tel:+15756444703" style="white-space: nowrap">575-644-4703</a></p>
+                    </div>
+                    <button type="button" class="copy-chip" data-copy="575-644-4703" aria-label="Copy phone number">Copy</button>
+                </li>
+                <li class="contact-row">
+                    <div>
+                        <p class="contact-label">LinkedIn</p>
+                        <p class="contact-value"><a href="https://www.linkedin.com/in/caberobertson/" target="_blank" rel="noopener">linkedin.com/in/caberobertson</a></p>
+                    </div>
+                </li>
+                <li class="contact-row">
+                    <div>
+                        <p class="contact-label">Resume</p>
+                        <p class="contact-value"><a href="/Cabe_Robertson_Resume.pdf" target="_blank">One-page PDF</a></p>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="contact-facts">
+                <li>U.S. Person, ITAR/EAR eligible</li>
+                <li>Eligible for U.S. security clearance</li>
+                <li>Las Cruces, NM, open to relocation</li>
+                <li>Typical reply within 24h</li>
+            </ul>
+        </div>
+
+        <picture class="contact-photo">
+            <source type="image/avif" srcset="/cabe-award-680.avif 680w, /cabe-award-1360.avif 1360w" sizes="(max-width: 899px) 100vw, 520px" />
+            <source type="image/webp" srcset="/cabe-award-680.webp 680w, /cabe-award-1360.webp 1360w" sizes="(max-width: 899px) 100vw, 520px" />
+            <img
+                src="/cabe-award-680.webp"
+                alt="Cabe Robertson smiling and holding the IEEE SENSORS 2026 MYOSA Competition Master Award certificate"
+                width="1360"
+                height="1204"
+                decoding="async"
+            />
+        </picture>
+    </div>
+</main>
 </BaseLayout>
+
+<style>
+    /* Same treatment as the home hero: blurred room, faded edges, and the last
+       of the coat fades onto the footer band. */
+    .contact { display: grid; overflow-x: clip; }
+    .contact-grid { display: grid; gap: var(--space-6) var(--space-7); }
+    .contact-copy { padding-bottom: var(--space-7); }
+    .contact-list { max-width: 40rem; }
+    .contact-facts { list-style: none; margin: var(--space-5) 0 0; padding: 0; color: var(--ink-dim); display: grid; gap: var(--space-1) var(--space-6); }
+    .contact-photo { justify-self: center; align-self: end; width: 100%; max-width: 30rem; margin-bottom: -1.3rem; position: relative; z-index: 1; pointer-events: none; }
+    .contact-photo img { display: block; width: 100%; }
+
+    @media (min-width: 560px) { .contact-facts { grid-template-columns: auto auto; justify-content: start; } }
+
+    @media (min-width: 900px) {
+        .contact-grid { grid-template-columns: minmax(0, 1fr) 23rem; }
+        .contact-photo { width: 40rem; max-width: none; margin-right: -8.5rem; justify-self: end; }
+    }
+
+    @media (max-width: 899px) {
+        .contact-copy { padding-bottom: 0; }
+    }
+</style>

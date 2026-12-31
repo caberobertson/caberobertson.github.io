@@ -13,19 +13,18 @@ import { OG_CARDS } from '../lib/og';
 <BaseLayout title="OG card frames (build tool)" chrome={false} noindex>
     <main>
         {OG_CARDS.map((c) => (
-            <div class="og-card" id={`og-${c.slug}`} data-og={c.slug}>
-                <div class="og-grid" aria-hidden="true"></div>
+            <div class:list={['og-card', c.photo && `og-card--${c.photo}`]} id={`og-${c.slug}`} data-og={c.slug}>
+                {c.photo && (
+                    <img class="og-photo" src={c.photo === 'table' ? '/hero-table-2000.webp' : '/cabe-award-1360.webp'} alt="" />
+                )}
                 <div class="og-inner">
-                    <p class="og-kicker">{c.kicker}</p>
+                    {c.badge && <span class="og-badge">{c.badge}</span>}
                     <h2 class="og-title">{c.title}</h2>
                     <p class="og-sub">{c.subtitle}</p>
-                    {c.facts && (
-                        <ul class="og-facts">
-                            {c.facts.map((f) => <li>{f}</li>)}
-                        </ul>
-                    )}
                 </div>
-                <p class="og-sig">caberobertson.github.io</p>
+                <ul class="og-facts">
+                    {c.facts.map((f) => <li>{f}</li>)}
+                </ul>
             </div>
         ))}
     </main>
@@ -41,81 +40,61 @@ import { OG_CARDS } from '../lib/og';
         width: 1200px;
         height: 630px;
         flex: 0 0 auto;
-        background: var(--bg);
-        border-bottom: 10px solid var(--accent);
+        background: linear-gradient(to top, var(--band) 112px, var(--bg) 112px);
         overflow: hidden;
     }
 
-    .og-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-            linear-gradient(var(--grid-line) 1px, transparent 1px),
-            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-        background-size: 48px 48px;
-    }
-
     .og-inner {
-        position: relative;
-        height: 100%;
+        position: absolute;
+        left: 64px;
+        top: 0;
+        bottom: 112px;
+        width: 1000px;
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         justify-content: center;
         gap: 22px;
-        padding: 0 76px;
     }
 
-    .og-kicker {
-        font-family: var(--font-mono);
-        font-size: 24px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin: 0;
+    .og-card--table .og-inner { width: 480px; }
+    .og-card--award .og-inner { width: 640px; }
+
+    /* The last few percent of each photo is its fade onto the band. */
+    .og-photo { position: absolute; }
+    .og-card--table .og-photo { width: 730px; right: -50px; bottom: 76px; }
+    .og-card--award .og-photo { width: 660px; right: -90px; bottom: 95px; }
+
+    .og-badge {
+        padding: 8px 20px;
+        border-radius: 99px;
+        background: var(--gold);
+        color: var(--gold-ink);
+        font: 700 26px/1.2 var(--font-display);
     }
 
     .og-title {
-        font-family: var(--font-display);
-        font-size: 84px;
-        font-weight: 600;
-        line-height: 1.02;
-        letter-spacing: -2px;
-        color: var(--ink);
         margin: 0;
+        font: 750 92px/0.98 var(--font-display);
+        letter-spacing: -2.5px;
+        color: var(--ink);
     }
 
-    .og-sub {
-        font-size: 30px;
-        line-height: 1.4;
-        color: var(--ink-dim);
-        margin: 0;
-        max-width: 880px;
-    }
+    .og-sub { margin: 0; font-size: 32px; line-height: 1.35; color: var(--ink-dim); }
 
     .og-facts {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        list-style: none;
-        padding: 0;
-        margin: 10px 0 0;
-    }
-
-    .og-facts li {
-        font-family: var(--font-mono);
-        font-size: 21px;
-        color: var(--ink);
-        border: 1px solid var(--line);
-        padding: 9px 16px;
-    }
-
-    .og-sig {
         position: absolute;
-        right: 76px;
-        bottom: 44px;
+        left: 64px;
+        right: 64px;
+        bottom: 0;
+        height: 112px;
+        display: flex;
+        align-items: center;
+        gap: 48px;
         margin: 0;
-        font-family: var(--font-mono);
-        font-size: 21px;
-        color: var(--ink-dim);
+        padding: 0;
+        list-style: none;
+        color: var(--band-ink);
+        font: 650 27px/1.2 var(--font-display);
     }
 </style>

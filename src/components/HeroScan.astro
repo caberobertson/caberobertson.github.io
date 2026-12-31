@@ -1,121 +1,150 @@
 ---
-// Scan strip: the seven-second read. Identity, availability, eligibility and
-// four hard numbers, sized to clear the fold on a 390x844 phone.
+// Hero. The seven-second read, with the photo as part of the page.
 //
-// Every metric below is moved from the "At a Glance" block, not newly written,
-// so the numbers still trace back to the resume.
+// The photo is one image with transparency. He and the table are sharp and
+// solid, the crowd behind is blurred and part transparent, and every edge
+// fades to nothing, so it takes on whatever ground it sits on, light or dark.
+// His shirt runs on a little way into the maroon band underneath, which is
+// the shirt's own colour.
+//
+// On a phone the photo comes first and the text moves onto the band, so name,
+// eligibility and the three links still clear the fold at 390x844.
 const metrics = [
-    { value: '1st',     label: 'IEEE MYOSA 6.0, 225+ entries from 17 countries' },
-    { value: '$168K',   label: 'Capital equipment &amp; production BOM specified' },
-    { value: '$2.5M',   label: 'NASA SBIR/STTR proposal co-authored' },
-    { value: '~10 dB',  label: 'Acoustic noise cut in benchtop DoE' },
+    { value: '1st place', label: 'IEEE MYOSA 6.0, 225+ entries from 17 countries' },
+    { value: '$168K', label: 'Capital equipment and production BOM specified' },
+    { value: '$2.5M', label: 'NASA SBIR/STTR proposal co-authored' },
+    { value: '~10 dB', label: 'Acoustic noise cut in a benchtop design of experiments' },
 ];
+const set = (ext: string) => [800, 1200, 2000].map((w) => `/hero-table-${w}.${ext} ${w}w`).join(', ');
+const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
 ---
 
-<header class="hero-scan">
-    <div class="container">
-        <div class="scan-text">
-            <p class="scan-status reveal in">
-                <span class="pulse" aria-hidden="true"></span> Seeking Summer 2027 internship
-            </p>
+<header class="hero">
+    <div class="hero-text">
+        <h1 class="scan-name">Cabe Robertson</h1>
 
-            <h1 class="scan-name reveal in">Cabe <span class="accent-word">Robertson</span></h1>
+        <p class="scan-identity">
+            Electrical engineering student building embedded systems that turn noisy sensor data
+            into reliable device actions.
+        </p>
 
-            <p class="scan-identity reveal in">
-                Electrical Engineering &middot; RF, embedded, sensor fusion &amp; simulation
-            </p>
+        <ul class="scan-facts">
+            <li>Seeking a Summer 2027 internship, graduating May 2028</li>
+            <li>U.S. Person, ITAR/EAR eligible</li>
+            <li>Las Cruces, NM, will relocate</li>
+        </ul>
 
-            <p class="scan-facts reveal in">
-                Grad May 2028 &middot; U.S. Person, ITAR/EAR eligible &middot; Las Cruces, NM, will relocate
-            </p>
-
-            <div class="scan-actions reveal in">
-                <a href="/Cabe_Robertson_Resume.pdf" target="_blank" class="btn btn-primary">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Resume
-                </a>
-                <a href="https://www.linkedin.com/in/caberobertson/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
-                <a href="mailto:caberobertson@gmail.com" class="btn">Email</a>
-            </div>
+        <div class="btn-row scan-actions">
+            <a href="/Cabe_Robertson_Resume.pdf" target="_blank" class="btn btn-primary">Resume</a>
+            <a href="https://www.linkedin.com/in/caberobertson/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+            <a href="mailto:caberobertson@gmail.com" class="btn">Email</a>
         </div>
-
-        <dl class="scan-metrics reveal in">
-            {metrics.map((m) => (
-                <div class="scan-metric">
-                    <dt class="scan-metric-value">{m.value}</dt>
-                    <dd class="scan-metric-label" set:html={m.label} />
-                </div>
-            ))}
-        </dl>
     </div>
-    <div class="ruler" aria-hidden="true"></div>
+
+    <picture class="hero-photo">
+        <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+        <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+        <img
+            src="/hero-table-1200.webp"
+            alt="Cabe Robertson wiring a 3D-printed EEG headset at a table, with IEEE and NMSU Electrical and Computer Engineering sashes and a breadboard laid out in front of it"
+            width="2000"
+            height="1570"
+            fetchpriority="high"
+            decoding="async"
+        />
+    </picture>
+
+    <dl class="hero-numbers">
+        {metrics.map((m) => (
+            <div class="scan-metric">
+                <dt>{m.value}</dt>
+                <dd>{m.label}</dd>
+            </div>
+        ))}
+    </dl>
 </header>
 
 <style>
-    .hero-scan {
-        padding: var(--space-6) 0 0;
+    .hero {
+        display: grid;
+        /* Edge, text, photo, edge. The photo may run past the column. */
+        grid-template-columns:
+            minmax(var(--gutter), 1fr) minmax(0, 32rem) minmax(0, 42rem) minmax(var(--gutter), 1fr);
+        overflow: hidden;
+        --photo: clamp(34rem, 61vw, 57rem);
     }
 
-    .scan-status {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin: 0 0 var(--space-4);
-    }
+    .hero-text { grid-column: 2; grid-row: 1; align-self: center; position: relative; z-index: 2; padding: var(--space-5) 0 var(--space-7); }
 
-    .scan-status .pulse {
-        width: 7px;
-        height: 7px;
-        background: var(--accent);
-        flex-shrink: 0;
-        animation: pulse 2.4s infinite;
-    }
+    .scan-name { font-size: clamp(3.4rem, 7vw, 5.9rem); font-weight: 750; line-height: 0.94; letter-spacing: -0.028em; }
+    .scan-identity { margin: var(--space-5) 0 0; max-width: 25em; font-size: 1.4rem; line-height: 1.42; }
+    .scan-facts { list-style: none; margin: var(--space-4) 0 0; padding: 0; color: var(--ink-dim); }
+    .scan-actions { margin-top: var(--space-5); }
 
-    .scan-name {
-        font-family: var(--font-display);
-        font-size: clamp(2.6rem, 9vw, 4.5rem);
-        font-weight: 600;
-        letter-spacing: -1px;
-        line-height: 1.02;
+    .hero-photo {
+        grid-column: 2 / -1;
+        grid-row: 1;
+        justify-self: end;
+        align-self: end;
+        width: var(--photo);
+        /* The bottom 5% of the picture is the fade onto the band. */
+        margin-bottom: calc(var(--photo) * -0.05);
+        position: relative;
+        z-index: 1;
+        pointer-events: none;
+    }
+    .hero-photo img { display: block; width: 100%; height: auto; }
+
+    .hero-numbers {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-5) var(--space-6);
         margin: 0;
+        padding: var(--space-7) max(var(--gutter), calc((100% - var(--column)) / 2)) var(--space-6);
+        background: var(--band);
+        color: var(--band-dim);
     }
 
-    .scan-name .accent-word {
-        color: var(--accent);
+    .hero-numbers dt { color: var(--band-ink); font: 700 2.15rem/1 var(--font-display); letter-spacing: -0.02em; }
+    .hero-numbers dd { margin: var(--space-2) 0 0; line-height: 1.35; }
+
+    /* One arrival, on load: the photo settles onto the band. */
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-photo { animation: settle 0.7s var(--ease-out) both; }
+        @keyframes settle { from { opacity: 0; transform: translateY(22px); } }
     }
 
-    .scan-identity {
-        font-size: clamp(1rem, 3.6vw, 1.25rem);
-        color: var(--ink);
-        margin: var(--space-3) 0 0;
-        max-width: 46ch;
-        /* Two even lines rather than one long line and an orphaned word. */
-        text-wrap: balance;
+    /* Between phone and laptop the photo slides right, so only its faded edge
+       is lost and the text keeps clear of the table. */
+    @media (min-width: 769px) and (max-width: 1100px) {
+        .hero-photo { margin-right: -7vw; }
     }
 
-    .scan-facts {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        line-height: 1.7;
-        color: var(--ink-dim);
-        margin: var(--space-2) 0 0;
-        max-width: 62ch;
-        text-wrap: balance;
-    }
+    @media (max-width: 768px) {
+        .hero { grid-template-columns: minmax(0, 1fr); --photo: 116vw; }
 
-    .scan-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: var(--space-5);
-    }
+        /* A little wider than the screen, so only the faded sides are lost. */
+        .hero-photo { grid-column: 1; justify-self: start; margin-left: -8vw; margin-top: -1.5rem; }
 
-    @media (prefers-reduced-motion: reduce) {
-        .scan-status .pulse { animation: none; }
+        .hero-text {
+            grid-column: 1;
+            grid-row: 2;
+            padding: var(--space-5) var(--gutter) var(--space-4);
+            background: var(--band);
+            color: var(--band-ink);
+            z-index: auto;
+        }
+
+        .scan-name { font-size: clamp(2.2rem, 11.5vw, 4rem); white-space: nowrap; }
+        .scan-identity { margin-top: var(--space-3); font-size: 1.22rem; }
+        .scan-facts { margin-top: var(--space-3); color: var(--band-dim); font-size: 1.06rem; }
+
+        .hero .btn { color: var(--band-ink); padding-inline: 1.15rem; }
+        .hero .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+
+        .hero-numbers { grid-template-columns: 1fr 1fr; padding: var(--space-5) var(--gutter) var(--space-6); }
+        .hero-numbers dt { font-size: 1.8rem; }
+        .hero-numbers dd { font-size: 1.02rem; }
     }
 </style>

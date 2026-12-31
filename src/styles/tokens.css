@@ -1,57 +1,63 @@
 /* ==========================================================================
    Design tokens
-   Instrument-panel identity: near-black base, hairline rules, one signal
-   accent. Dark is the default; the "paper" light theme is an opt-in override.
-   Every pairing below was checked against WCAG AA (see Phase 1 report).
+
+   The page is a workbench. The hero photo was shot at a table with a white
+   cloth, and the page ground is that cloth. Every colour here is sampled from
+   the same photo: maroon from the shirt, gold and blue from the two sashes.
+
+   Maroon does the work (links, buttons, the band). Gold marks the award and
+   the main action on the band. Blue is for diagrams and "in progress".
    ========================================================================== */
 
 :root {
-    /* ---- Core palette ---- */
-    --bg: #0e100b;          /* base                                   */
-    --bg-elev: #16180f;     /* elevated panels                        */
-    --ink: #f2f4ea;         /* primary text        17.2:1 on --bg     */
-    --ink-dim: #a7ad98;     /* secondary text       8.3:1 on --bg     */
-    --line: #2b2f22;        /* hairlines / grid rules                 */
-    --accent: #c6ff3a;      /* single signal accent 16.2:1 on --bg    */
-    --accent-ink: #0e100b;  /* text on accent       16.2:1            */
-    --danger: #ff5c4d;      /* impact / alert only  6.3:1 on --bg     */
+    /* ---- Ground and text ---- */
+    --bg: #f5f5f8;
+    --bg-elev: #ffffff;
+    --ink: #1f1b20;            /* 15.6:1 on --bg */
+    --ink-dim: #575160;        /*  7.0:1 on --bg */
+    --line: #dbd9e1;
+    --hover-surface: #eae7ee;
 
-    /* ---- Accent as a FIELD, not a signal -------------------------------
-       #c6ff3a has a relative luminance of 0.838, nearly that of white
-       (0.895). As a 1px rule or a short mono label that reads as an
-       instrument LED, which is the point. As a filled block behind text it
-       halates: the contrast ratio is a fine 16:1, but the eye cannot settle
-       on dark text sitting in a field that bright, which is what made
-       hovering the nav and the tags unpleasant.
+    /* ---- Maroon ---- */
+    --accent: #7d1f37;         /* text and strokes, 9.4:1 on --bg */
+    --accent-fill: #7d1f37;    /* backgrounds */
+    --accent-ink: #ffffff;
+    --accent-soft: #f3e6ea;
 
-       --accent-fill is the same hue at roughly 60% of that luminance. It is
-       still unmistakably the signal colour, still 10:1 against --accent-ink,
-       and no longer glares. Rule of thumb: --accent for strokes and text,
-       --accent-fill anywhere it becomes a background. ------------------- */
-    --accent-fill: #9ccb28;
+    /* The band the hero photo runs into. Same in both themes, because the
+       shirt in the photo is the same in both themes. */
+    --band: #5b1f2d;
+    --band-ink: #ffffff;
+    --band-dim: #ecd5da;       /* 9.0:1 on --band */
+    --band-line: #7d4450;
 
-    /* Hover fill for things that are labels rather than calls to action.
-       Inverting a tag to near-white on a near-black page is a strobe when
-       the pointer sweeps a row of them. */
-    --hover-surface: #252a1a;
+    /* ---- Sashes ---- */
+    --gold: #f0bd2a;
+    --gold-ink: #2a1c05;       /* 9.8:1 on --gold */
+    --accent-2: #2343a8;       /* 8.0:1 on --bg */
+    --accent-2-ink: #ffffff;
+    --accent-2-soft: #e4e8f7;
 
-    /* ---- Typography: three deliberate roles, never one font for everything ---- */
-    --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --danger: #a3241b;
 
-    /* ---- Density -------------------------------------------------------
-       One number scales type, spacing and the content column together, the
-       way browser zoom does. Phones stay at 1: 16px body text is right at
-       arm's length. From tablet width up the site runs at 0.875, because at
-       1 a laptop showed too little per screen and the page read better
-       zoomed out. Two things deliberately do not follow it: the top
-       navigation, which divides by --scale to keep its size as a click
-       target, and small labels, which are floored at 10.5px where they are
-       declared. Change the value in the media query below to retune. ---- */
+    /* ---- Type ----
+       National Park is drawn from the routed wooden signs of the US park
+       service. A round bit leaves round stroke ends, which is also how
+       lettering is plotted on a circuit board. Body text is Source Sans.
+       Both are open source (OFL) and self-hosted. Code uses whatever
+       monospace the reader's system has. */
+    --font-display: 'National Park Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Source Sans 3 Variable', 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+    /* ---- Density ----
+       One number scales type, spacing and the content column together, the way
+       browser zoom does. Phones stay at 1. From tablet width up the site runs
+       a little denser. The top navigation divides by --scale so it keeps its
+       size as a click target. */
     --scale: 1;
 
-    /* ---- Spacing scale, 8px base. In rem so it follows --scale. ---- */
+    /* ---- Spacing, 8px base, in rem so it follows --scale ---- */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -59,66 +65,50 @@
     --space-5: 1.5rem;
     --space-6: 2rem;
     --space-7: 3rem;
-    --space-8: 4rem;
-    --space-9: 6rem;
-    --space-10: 8rem;
-    --measure: 1200px;
+    --space-8: 4.5rem;
+    --space-9: 6.5rem;
 
-    /* ---- Motion ---- */
+    /* ---- Shape ----
+       Controls are full stadiums, like the oblong pads on a board. Pictures
+       and surfaces share one softer corner. */
+    --radius: 0.7rem;
+    --radius-pill: 99px;
+
+    --gutter: 1.5rem;
+    --column: 74rem;
     --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
 
-    /* ---- Aliases consumed by the ported stylesheet ----------------------
-       The hand-written CSS refers to --surface/--muted/--border etc. Mapping
-       them here means ~1200 lines of working CSS port unchanged, and the
-       canonical names above stay the single source of truth. ------------- */
+    /* ---- Older names still used by a few pages ---- */
     --surface: var(--bg-elev);
     --muted: var(--ink-dim);
     --border: var(--line);
-    --border-strong: var(--ink);
-    --accent-soft: rgba(198, 255, 58, 0.14);
-    --accent-2: #5fbe8d;          /* secondary signal: tags, "in progress" */
-    --accent-2-ink: #0e1a14;
-    --accent-2-soft: rgba(95, 190, 141, 0.14);
-    --grid-line: rgba(242, 244, 234, 0.06);
-    --shadow: none;
-    --radius: 0px;                /* sharp corners are part of the identity */
+    --border-strong: var(--line);
 
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 @media (min-width: 769px) {
-    :root { --scale: 0.875; }
+    :root { --scale: 0.9; }
 }
 
-/* Warm "paper" light theme. Accent shifts to a deep olive so the signal
-   colour stays in the same family while clearing AA on a light ground
-   (6.6:1); #c6ff3a on paper would be unreadable. */
-[data-theme="light"] {
-    --bg: #f4efe3;
-    --bg-elev: #fbf8ef;
-    --ink: #1b1a17;
-    /* Was #6b6557. On paper that is 5.05:1, which passes on its own, but
-       secondary text also sits on the hover tint (rgb(226,224,204)), where it
-       measured 4.35:1 and failed. Every project row, note row and jump card
-       put --ink-dim on that tint, so the darker value fixes the whole class:
-       6.06:1 on paper, 5.22:1 on the tint. */
-    --ink-dim: #5f594c;
-    --line: #d9d2bd;
-    --accent: #415c00;
-    --accent-ink: #fbf8ef;
-    --danger: #a32b1e;
+[data-theme='dark'] {
+    --bg: #1e1c22;
+    --bg-elev: #2a2731;
+    --ink: #f3f0f4;            /* 14.9:1 */
+    --ink-dim: #bbb4c1;        /*  8.2:1 */
+    --line: #3d3945;
+    --hover-surface: #332f3b;
 
-    /* The light accent is already dark enough to sit behind cream text
-       without glare, so the fill and the signal are the same colour here. */
-    --accent-fill: #415c00;
-    --hover-surface: #e6e0cd;
+    --accent: #f3a7b5;         /*  8.8:1 */
+    --accent-fill: #943049;    /* white text on it: 7.6:1 */
+    --accent-ink: #ffffff;
+    --accent-soft: #3a2830;
 
-    --border-strong: #1b1a17;
-    --accent-soft: rgba(65, 92, 0, 0.1);
-    --accent-2: #2f4538;
-    --accent-2-ink: #fbf8ef;
-    --accent-2-soft: rgba(47, 69, 56, 0.1);
-    --grid-line: rgba(27, 26, 23, 0.05);
+    --accent-2: #a9bcff;
+    --accent-2-ink: #161a2c;
+    --accent-2-soft: #2a2e42;
 
-    color-scheme: light;
+    --danger: #ff9a8f;
+
+    color-scheme: dark;
 }

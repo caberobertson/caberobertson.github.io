@@ -49,76 +49,53 @@ const schema = graph(
     <script is:inline type="application/ld+json" slot="head" set:html={schema} />
 
     <main id="main">
-        <section class="section">
-            <div class="container">
-                <a href="/projects.html" class="doc-back">&larr; Back to Projects</a>
-
-                <div class="section-head reveal in">
-                    <span class="section-index">{String(d.order).padStart(2, '0')}</span>
-                    <h1 class="section-title">
-                        {d.title}
-                        {d.status === 'active' && <span class="wip-badge">In progress</span>}
-                    </h1>
-                </div>
-
-                <p class="section-sub reveal in">{d.outcome}</p>
-
-                <div class="tags tags--accent2 reveal in">
-                    {d.tags.map((t) => <span class="tag">{t}</span>)}
-                </div>
-
-                <p class="doc-meta reveal in">
-                    {d.context && <><strong>Context:</strong> {d.context}<br /></>}
-                    {d.role && <><strong>My role:</strong> {d.role}<br /></>}
-                    <strong>Status:</strong> {statusLabel}{d.period && <> &middot; {d.period}</>}
-                </p>
-
-                {d.artifacts.length > 0 && (
-                    <ul class="artifact-row reveal in">
-                        {d.artifacts.map((a) => (
-                            <li>
-                                <a href={a.href} {...(a.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{a.label}</a>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-
-                {d.metrics.length > 0 && (
-                    <dl class="scan-metrics project-metrics reveal">
-                        {d.metrics.map((m) => (
-                            <div class="scan-metric">
-                                <dt class="scan-metric-value">{m.value}</dt>
-                                <dd class="scan-metric-label">{m.label}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                )}
-
-                {d.figure !== 'none' && <ProjectFigure kind={d.figure} data={d.figureData} />}
-
-                <article class="panel project-body reveal">
-                    <Content />
-                </article>
+        <div class="container">
+            <div class="page-head">
+                <a href="/projects.html" class="doc-back">&larr; Projects</a>
+                <h1>{d.title}</h1>
+                <p class="lead">{d.outcome}</p>
             </div>
-        </section>
+
+            <div class="doc-layout">
+                <aside class="doc-aside">
+                    <dl class="facts">
+                        <div>
+                            <dt>Status</dt>
+                            <dd>{statusLabel}{d.period && <>, {d.period}</>}</dd>
+                        </div>
+                        {d.context && <div><dt>Context</dt><dd>{d.context}</dd></div>}
+                        {d.role && <div><dt>My role</dt><dd>{d.role}</dd></div>}
+                        <div><dt>Tools and topics</dt><dd>{d.tags.join(', ')}</dd></div>
+                        {d.artifacts.length > 0 && (
+                            <div>
+                                <dt>Links</dt>
+                                {d.artifacts.map((a) => (
+                                    <dd><a href={a.href} {...(a.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{a.label}</a></dd>
+                                ))}
+                            </div>
+                        )}
+                    </dl>
+                </aside>
+
+                <div class="doc-main">
+                    {d.metrics.length > 0 && (
+                        <dl class="numbers">
+                            {d.metrics.map((m) => (
+                                <div>
+                                    <dt>{m.value}</dt>
+                                    <dd>{m.label}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
+
+                    {d.figure !== 'none' && <ProjectFigure kind={d.figure} data={d.figureData} />}
+
+                    <article class="project-body prose">
+                        <Content />
+                    </article>
+                </div>
+            </div>
+        </div>
     </main>
 </BaseLayout>
-
-<style is:global>
-    .project-body { margin-top: var(--space-6); }
-
-    .project-body h2 {
-        font-size: 1.28rem;
-        margin: var(--space-6) 0 var(--space-3);
-        padding-top: var(--space-5);
-        border-top: 1px solid var(--line);
-    }
-
-    .project-body > h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
-    .project-body p { color: var(--ink-dim); }
-    .project-body strong { color: var(--ink); font-weight: 600; }
-    .project-body ul { padding-left: 1.1rem; }
-    .project-body li { color: var(--ink-dim); margin-bottom: 8px; }
-    .project-body li::marker { color: var(--accent); }
-
-</style>

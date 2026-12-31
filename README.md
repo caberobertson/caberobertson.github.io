@@ -27,11 +27,11 @@ src/
     SiteNav.astro              nav; active state resolved at build time
     SiteFooter.astro
   pages/                       one .astro per route, flat URLs (see below)
-  scripts/site.js              theme, mobile nav, palette, slider, reveal
+  scripts/site.js              theme, mobile nav, palette, photo strip, contents
   styles/
     tokens.css                 design tokens (colour, type, spacing, motion)
     global.css                 site-wide component styles
-    docs.css                   documentation & recruiter-panel components
+    docs.css                   write-up pages: contents list, steps, figures
 public/                        copied verbatim into dist/: resume PDF, photos,
                                plots, CSV templates, and the standalone
                                caption-app / finger-piano / hotdog-dimension
@@ -49,34 +49,38 @@ The site root canonicalises to `/`, not `/index.html`.
 
 ## Design system
 
-Tokens live in `src/styles/tokens.css` and are the single source of truth.
+Tokens live in `src/styles/tokens.css` and are the single source of truth. The
+colours come from the hero photo: the maroon of the shirt, the gold and blue of
+the chapter sashes. Light is the base; `[data-theme='dark']` overrides it.
 
-| Token | Value | Role |
-|---|---|---|
-| `--bg` | `#0e100b` | base |
-| `--bg-elev` | `#16180f` | elevated panels |
-| `--ink` | `#f2f4ea` | primary text (17.2:1) |
-| `--ink-dim` | `#a7ad98` | secondary text (8.3:1) |
-| `--line` | `#2b2f22` | hairlines and grid rules |
-| `--accent` | `#c6ff3a` | single signal accent (16.2:1) |
-| `--danger` | `#ff5c4d` | impact/alert only (6.3:1) |
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--bg` | `#f5f5f8` | `#1e1c22` | page ground, which the photos fade into |
+| `--accent` | `#7d1f37` | `#f3a7b5` | links, active nav, headline numbers |
+| `--band` | `#5b1f2d` | `#5b1f2d` | hero and footer band |
+| `--gold` | `#f0bd2a` | `#f0bd2a` | award badge and the primary button on the band |
+| `--accent-2` | `#2343a8` | `#a9bcff` | second colour in diagrams |
 
-Three type roles, self-hosted via `@fontsource` (never hotlinked): **Space
-Grotesk** for display, **Inter** for body/UI, **JetBrains Mono** for metrics,
-figure captions, section numbers and spec tables. The mono is the "engineered"
-signal and is used deliberately, not decoratively.
+Two open source typefaces (both OFL), self-hosted via `@fontsource-variable`
+and never hotlinked: **National Park** for headings, names and buttons, and
+**Source Sans 3** for everything else. Code uses the system monospace.
 
-The warm "paper" light theme remains an opt-in override; its accent shifts to a
-deep olive (`#415c00`, 6.6:1) because the signal green is unreadable on a light
-ground.
+### Blended photos
+
+`public/hero-table-*` (home) and `public/cabe-award-*` (contact) are single
+images with transparency: the subject is sharp and solid, the room behind is
+blurred and part transparent, and every edge fades to nothing. They sit on
+either theme without a visible frame. The bottom few percent of each is a fade
+onto the maroon band, which the CSS overlaps with a negative margin.
 
 ## Features
 
 - Resume Tailor (`/resume-tailor.html`, noindex): a job posting plus a resume in, one-page LaTeX resume out. No API key: the page builds a prompt to run in any Claude chat and reads the pasted reply into a LaTeX editor with preview and PDF compile. `/resume-context.json` is built from the site's own content as source material. `npm run artifact` (after `npm run build`) produces the single-file Claude artifact version, which asks Claude directly on the viewer's own plan
 - Command palette: `Ctrl`/`⌘` + `K` to navigate, open the resume, toggle theme
 - Light/dark theme, persisted, applied before first paint so it never flashes
-- Scroll-reveal, typed hero line, scroll-progress bar, all respecting `prefers-reduced-motion`
-- Touch and keyboard photo slider; autoplay pauses on hover and on hidden tabs
+- Project filter by audience, linkable as `/projects.html?lens=defense`
+- Photo strip that scrolls by touch, trackpad, keyboard or its two buttons
+- Contents list on long write-ups that marks the section being read
 - JSON-LD `Person` schema, per-page canonical URLs and Open Graph tags
 - Accessibility: skip link, one `<h1>` per page, visible focus states, AA contrast
 

@@ -10,57 +10,57 @@
  */
 export interface OgCard {
     slug: string;
-    /** Small mono line above the title. */
-    kicker: string;
+    /** Gold badge above the title. Only for an award. */
+    badge?: string;
     title: string;
     /** One line under the title. Keep it under about 110 characters. */
     subtitle: string;
-    /** Optional mono strip along the bottom, e.g. headline numbers. */
-    facts?: string[];
+    /** Facts along the maroon band, e.g. headline numbers. */
+    facts: string[];
+    /** Which blended photo stands on the band, if any. */
+    photo?: 'table' | 'award';
 }
 
 export const OG_CARDS: OgCard[] = [
     {
         slug: 'default',
-        kicker: 'Electrical Engineering',
         title: 'Cabe Robertson',
         subtitle: 'RF, embedded, sensor fusion and simulation. Seeking a Summer 2027 internship.',
         facts: ['1st place, IEEE MYOSA 6.0', 'U.S. Person, ITAR/EAR eligible', 'Grad May 2028'],
+        photo: 'table',
     },
     {
         slug: 'projects',
-        kicker: 'Projects',
         title: 'Every build, with its numbers',
         subtitle: 'Hardware, RF, embedded and signal processing, each with constraints, tradeoffs and results.',
         facts: ['$219 RF demonstrator', '~10 dB noise cut', '$168K production BOM'],
     },
     {
         slug: 'crashguard',
-        kicker: 'Flagship · 1st place, IEEE MYOSA 6.0',
+        badge: '1st place, IEEE MYOSA 6.0',
         title: 'MYOSA CrashGuard',
         subtitle: 'Autonomous crash detection with AI emergency calling, on ESP32 and MPU6050.',
         facts: ['5.0 g dynamic trigger', '100 Hz sampling', '10 s cancel window'],
+        photo: 'award',
     },
     {
         slug: 'experience',
-        kicker: 'Experience',
         title: 'Four engineering roles',
         subtitle: 'Defense RF, unmanned systems production, motor drive, and communications research.',
         facts: ['Syndetix', 'ETV America', 'GILZ', 'Mitchell Coding Group'],
     },
     {
         slug: 'skills',
-        kicker: 'Skills',
         title: 'What I can do on day one',
         subtitle: 'Simulation, RF and electronic warfare, sensor fusion and DSP, embedded firmware, lab and test.',
         facts: ['NVIDIA Isaac Sim', 'ESP32 / C', 'Python / MATLAB', 'Oscilloscope & SA'],
     },
     {
         slug: 'contact',
-        kicker: 'Contact',
         title: 'Available Summer 2027',
         subtitle: 'Las Cruces, NM, and open to relocation. U.S. Person, ITAR/EAR eligible.',
         facts: ['caberobertson@gmail.com', 'linkedin.com/in/caberobertson'],
+        photo: 'table',
     },
 ];
 

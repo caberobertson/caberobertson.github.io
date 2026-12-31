@@ -49,7 +49,6 @@ const POSTER_FALLBACK = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
             referrerpolicy="no-referrer"
         />
         <span class="facade-empty" aria-hidden="true">
-            <span class="facade-tag">FIG.01</span>
             <span class="facade-title">{title}</span>
         </span>
         <span class="facade-play" aria-hidden="true">
@@ -59,7 +58,7 @@ const POSTER_FALLBACK = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 </div>
 
 <style>
-    .facade-frame { border: 1px solid var(--border-strong); }
+    .facade-frame { overflow: hidden; border-radius: var(--radius); background: var(--band); }
 
     .video-facade {
         position: relative;
@@ -69,8 +68,8 @@ const POSTER_FALLBACK = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
         padding: 0;
         border: none;
         cursor: pointer;
-        background: var(--bg-elev);
-        color: var(--ink);
+        background: var(--band);
+        color: var(--band-ink);
         font: inherit;
         overflow: hidden;
     }
@@ -85,7 +84,6 @@ const POSTER_FALLBACK = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.4s var(--ease-out);
     }
 
     /* Only visible if the thumbnail cannot load, at which point the poster is
@@ -102,23 +100,12 @@ const POSTER_FALLBACK = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
         gap: var(--space-2);
         text-align: left;
         padding: var(--space-5);
-        background-image:
-            linear-gradient(var(--grid-line) 1px, transparent 1px),
-            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-        background-size: 32px 32px;
-    }
-
-    .facade-tag {
-        font-family: var(--font-mono);
-        font-size: max(10.5px, 0.68rem);
-        letter-spacing: 1px;
-        color: var(--accent);
     }
 
     .facade-title {
         font-family: var(--font-display);
-        font-size: clamp(1.2rem, 3vw, 1.7rem);
-        font-weight: 600;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 700;
     }
 
     .facade-play {
@@ -127,23 +114,26 @@ const POSTER_FALLBACK = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: 72px;
-        height: 72px;
+        width: 84px;
+        height: 84px;
         display: grid;
         place-items: center;
-        background: var(--accent-fill);
-        color: var(--accent-ink);
-        /* Scrim, so the control reads over a bright frame of video. */
-        box-shadow: 0 0 0 6px rgba(14, 16, 11, 0.35);
+        border-radius: 50%;
+        background: var(--gold);
+        color: var(--gold-ink);
         transition: transform 0.2s var(--ease-out);
     }
 
-    .facade-play svg { width: 32px; height: 32px; margin-left: 3px; }
+    .facade-play svg { width: 38px; height: 38px; margin-left: 4px; }
 
     .video-facade:hover .facade-play,
     .video-facade:focus-visible .facade-play { transform: translate(-50%, -50%) scale(1.08); }
 
-    .video-facade:hover .facade-poster { transform: scale(1.02); }
+    @media (max-width: 560px) {
+        .facade-play { width: 60px; height: 60px; }
+        .facade-play svg { width: 28px; height: 28px; margin-left: 3px; }
+        .facade-title { font-size: 1.15rem; }
+    }
 
     .facade-frame :global(iframe) {
         display: block;
@@ -153,10 +143,9 @@ const POSTER_FALLBACK = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .facade-play, .facade-poster { transition: none; }
+        .facade-play { transition: none; }
         .video-facade:hover .facade-play,
         .video-facade:focus-visible .facade-play { transform: translate(-50%, -50%); }
-        .video-facade:hover .facade-poster { transform: none; }
     }
 </style>
 

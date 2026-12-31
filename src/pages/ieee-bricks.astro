@@ -35,23 +35,22 @@ const hasMockup = fs.existsSync(path.resolve('public', MOCKUP));
     ogTitle="Legacy Brick Project | IEEE NMSU Student Chapter"
     ogDescription="The chapter salvaged the bricks from Thomas & Brown, the old ECE building, before it was demolished. A $500 gift is recognized with one, engraved with your name and graduation year and shipped to you."
     noindex
+    footerCta={false}
 >
     <main id="main">
-        <section class="section">
+        <section>
             <div class="container container--reading">
-                <div class="section-head reveal in">
-                    <span class="section-index">IEEE</span>
-                    <h1 class="section-title">The Legacy Brick Project</h1>
+                <div class="page-head">
+                    <h1>The Legacy Brick Project</h1>
+                    <p class="lead">
+                        Thomas &amp; Brown was the old Electrical &amp; Computer Engineering building.
+                        Before it was demolished, the chapter salvaged its bricks. A gift of {GIFT} is
+                        recognized with one of them: engraved with your name and graduation year,
+                        mounted on a wooden display base, and shipped to you.
+                    </p>
                 </div>
 
-                <p class="section-sub reveal in">
-                    Thomas &amp; Brown was the old Electrical &amp; Computer Engineering building.
-                    Before it was demolished, the chapter salvaged its bricks. A gift of {GIFT} is
-                    recognized with one of them: engraved with your name and graduation year,
-                    mounted on a wooden display base, and shipped to you.
-                </p>
-
-                <div class="brick-actions reveal in">
+                <div class="btn-row brick-actions">
                     <a href={DONATE} class="btn btn-primary" target="_blank" rel="noopener">
                         Give to the chapter
                     </a>
@@ -60,14 +59,14 @@ const hasMockup = fs.existsSync(path.resolve('public', MOCKUP));
                     </a>
                 </div>
 
-                <p class="brick-note reveal in">
+                <p class="brick-note">
                     Gifts are processed by the NMSU Foundation at{' '}
                     <a href={DONATE} target="_blank" rel="noopener">alwaysanaggie.org</a>, not by
                     this site or by the chapter directly.
                 </p>
 
                 {hasMockup && (
-                    <figure class="figure reveal">
+                    <figure class="figure">
                         <img
                             src={`/${MOCKUP}`}
                             alt="A salvaged brick mounted on a wooden display base, engraved with the IEEE diamond logo and template lines reading Alumni Name, Thomas and Brown, and grad year, photographed against the Thomas and Brown building"
@@ -75,7 +74,6 @@ const hasMockup = fs.existsSync(path.resolve('public', MOCKUP));
                             decoding="async"
                         />
                         <figcaption>
-                            <span class="fig-num">FIG.01</span>{' '}
                             Mockup of the engraving layout, shown against Thomas &amp; Brown. The
                             alum's name and graduation year replace the template lines. The display
                             base is included; the brick arrives mounted to it.
@@ -83,8 +81,7 @@ const hasMockup = fs.existsSync(path.resolve('public', MOCKUP));
                     </figure>
                 )}
 
-                <article class="panel reveal">
-                    <span class="panel-tag accent">&sect; Provenance</span>
+                <article class="doc-section">
                     <h2>Where the bricks come from</h2>
                     <p>
                         Thomas &amp; Brown housed the Electrical &amp; Computer Engineering
@@ -97,8 +94,7 @@ const hasMockup = fs.existsSync(path.resolve('public', MOCKUP));
                     </p>
                 </article>
 
-                <article class="panel reveal">
-                    <span class="panel-tag">&sect; Where it goes</span>
+                <article class="doc-section">
                     <h2>What the money does</h2>
                     <p>
                         The chapter is running a <strong>$50,000 initiative</strong> to revitalize
@@ -114,8 +110,7 @@ const hasMockup = fs.existsSync(path.resolve('public', MOCKUP));
                     </p>
                 </article>
 
-                <article class="panel reveal">
-                    <span class="panel-tag">&sect; Process</span>
+                <article class="doc-section">
                     <h2>How it works</h2>
                     <ol class="step-list">
                         <li><strong>Give {GIFT}</strong> through the NMSU Foundation page linked above.</li>
@@ -137,27 +132,8 @@ const hasMockup = fs.existsSync(path.resolve('public', MOCKUP));
 </BaseLayout>
 
 <style>
-    .brick-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: var(--space-5) 0 var(--space-3);
-    }
-
-    .brick-note,
-    .brick-foot {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        line-height: 1.8;
-        color: var(--ink-dim);
-        margin: 0;
-    }
-
-    .brick-note { margin-bottom: var(--space-6); }
-    .brick-foot { margin-top: var(--space-6); }
-    .brick-note a, .brick-foot a { color: var(--accent); }
-
-    .panel + .panel { margin-top: var(--space-5); }
-    .panel h2 { margin-bottom: var(--space-3); }
-    .figure + .panel { margin-top: var(--space-6); }
+    .brick-actions { margin: var(--space-5) 0 var(--space-3); }
+    .brick-note { margin: 0; color: var(--ink-dim); }
+    .doc-section { margin-top: var(--space-7); }
+    .brick-foot { margin: var(--space-7) 0 var(--space-8); color: var(--ink-dim); }
 </style>

@@ -1,19 +1,11 @@
 ---
-// Self-hosted fonts: three deliberate roles, specific weights, and the latin
-// subset only. The site renders exactly three non-ASCII glyphs (U+00B1, U+00B7,
-// U+2013), all inside 'latin', so shipping cyrillic/greek/vietnamese subsets
-// would be dead weight in the build. Never hotlink a third-party font host.
-// Only the 600 weight: a browser sweep over every page found Space Grotesk
-// 500 and 700 rendering on zero elements, so shipping them was 26 KB of font
-// nobody sees. Add a weight back here the moment a rule actually asks for one.
-import '@fontsource/space-grotesk/latin-600.css';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
-import '@fontsource/jetbrains-mono/latin-500.css';
-import '@fontsource/jetbrains-mono/latin-600.css';
+// Self-hosted, open source (OFL). The stylesheets list every subset, but a
+// browser only downloads the ones a page uses, which here is latin. Those two
+// files are preloaded because the name in the hero is set in one of them.
+import '@fontsource-variable/national-park/index.css';
+import '@fontsource-variable/source-sans-3/index.css';
+import displayFont from '@fontsource-variable/national-park/files/national-park-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 
 import '../styles/tokens.css';
 import '../styles/global.css';
@@ -35,6 +27,8 @@ interface Props {
     /** Page chrome: nav, footer, back-to-top. The 404 page opts out. */
     chrome?: boolean;
     noindex?: boolean;
+    /** The hiring line in the footer. Off on pages written for someone else. */
+    footerCta?: boolean;
 }
 
 const {
@@ -46,6 +40,7 @@ const {
     ogCard = 'default',
     chrome = true,
     noindex = false,
+    footerCta = true,
 } = Astro.props;
 
 // build.format is 'file', so the home page resolves to "/index.html". Strip it
@@ -80,19 +75,16 @@ const ogImage = ogImageFor(ogCard, Astro.site!);
     {hasOg && <meta property="og:image:alt" content={ogTitle ?? title} />}
     {hasOg && <meta name="twitter:card" content="summary_large_image" />}
     {!noindex && <link rel="canonical" href={canonical} />}
-    {/* Was a single hardcoded dark value, which left the browser chrome dark
-        for anyone reading the paper theme. */}
-    <meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0e100b" media="(prefers-color-scheme: dark)">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231b1a17'/%3E%3Cpolyline points='10,68 30,68 30,32 50,32 50,68 70,68 70,32 90,32' fill='none' stroke='%23c6ff3a' stroke-width='8' stroke-linecap='square'/%3E%3C/svg%3E">
-    <!-- Applied before paint, so neither a stored choice nor an OS light
-         preference flashes the wrong theme. Precedence: an explicit choice the
-         visitor made here, then the operating system, then dark. Dark is the
-         site's identity, but a first-time visitor whose whole machine is set
-         to light should not be handed a near-black page they did not ask for.
-         The `js` class gates controls that cannot work unscripted (the
-         audience lens) so they are hidden rather than broken. -->
-    <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)t='light';if(t)d.dataset.theme=t;})();</script>
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f5f5f8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1e1c22" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%235b1f2d'/%3E%3Cpolyline points='16,66 34,66 34,34 52,34 52,66 70,66 70,34 84,34' fill='none' stroke='%23f0bd2a' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Applied before paint, so the page never flashes the wrong theme.
+         Precedence: a choice the visitor made here, then the operating
+         system, then light. The `js` class gates controls that cannot work
+         unscripted (the project filter) so they are hidden, not broken. -->
+    <script is:inline>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;})();</script>
     {/*
         ANALYTICS (not enabled, on purpose).
 
@@ -117,11 +109,8 @@ const ogImage = ogImageFor(ogCard, Astro.site!);
     <slot name="head" />
 </head>
 <body>
-    {/* Skip link and progress bar belong to the full page chrome. The 404
-        has no nav to skip past and its <main> carries no #main anchor, so
-        rendering them there would ship a link to nothing. */}
+    {/* The 404 has no nav to skip past, so it gets no skip link. */}
     {chrome && <a class="skip-link" href="#main">Skip to content</a>}
-    {chrome && <div id="scroll-progress" aria-hidden="true"></div>}
 
     {chrome && <SiteNav />}
 
@@ -129,9 +118,9 @@ const ogImage = ogImageFor(ogCard, Astro.site!);
 
     {chrome && (
         <>
-            <SiteFooter />
+            <SiteFooter cta={footerCta} />
             <button type="button" id="back-to-top" aria-label="Back to top">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
             </button>
         </>
     )}

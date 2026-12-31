@@ -10,170 +10,124 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     ogCard="skills"
 >
 <main id="main">
-        <section class="section">
-            <div class="container">
-                <div class="section-head reveal in">
-                    <span class="section-index">01</span>
-                    <h1 class="section-title">Technical Skills</h1>
-                </div>
-                <p class="section-sub reveal in">Grouped the way engineering roles are scoped: simulation, RF, signal processing, embedded, lab &amp; test, and the writing that goes with them.</p>
+    <div class="container">
+        <div class="page-head">
+            <h1>Skills</h1>
+            <p class="lead">Grouped the way engineering roles are scoped: simulation, RF, signal processing, embedded, lab &amp; test, and the writing that goes with them.</p>
+        </div>
 
-                <div class="skills-grid">
-                    <!-- Physical AI & simulation -->
-                    <div class="panel skill-card reveal">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                            Physical AI &amp; Simulation
-                        </h2>
-                        <div class="tags tags--accent">
-                            <span class="tag">NVIDIA Isaac Sim</span>
-                            <span class="tag">Synthetic Data Generation</span>
-                            <span class="tag">LLM API Integration (Claude API)</span>
-                            <span class="tag">Claude Code</span>
-                        </div>
-                    </div>
-
-                    <!-- RF & EW -->
-                    <div class="panel skill-card reveal">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/><path d="M7.76 16.24a6 6 0 0 1 0-8.48"/><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.48"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                            RF &amp; Electronic Warfare
-                        </h2>
-                        <div class="tags tags--accent">
-                            <span class="tag">RF Communication-Jamming Systems</span>
-                            <span class="tag">Spectrum Analysis</span>
-                            <span class="tag">Antenna Handling &amp; Field Setup</span>
-                            <span class="tag">RF Test Procedures</span>
-                        </div>
-                    </div>
-
-                    <!-- Sensors & DSP -->
-                    <div class="panel skill-card reveal" data-delay="1">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 4 15 20 18 12 22 12"/></svg>
-                            Sensors &amp; Signal Processing
-                        </h2>
-                        <div class="tags tags--accent">
-                            <span class="tag">6-Axis IMU Sensor Fusion</span>
-                            <span class="tag">Channel Coding &amp; BER Analysis</span>
-                            <span class="tag">Detection Threshold Tuning</span>
-                            <span class="tag">Sensor Calibration</span>
-                            <span class="tag">GPS Filtering</span>
-                            <span class="tag">False-Positive Rejection</span>
-                            <span class="tag">EEG / Biopotential Recording</span>
-                            <span class="tag">Passive Filtering</span>
-                            <span class="tag">Signal Conditioning</span>
-                            <span class="tag">Design of Experiments</span>
-                        </div>
-                    </div>
-
-                    <!-- Embedded -->
-                    <div class="panel skill-card reveal" data-delay="2">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
-                            Embedded &amp; Hardware
-                        </h2>
-                        <div class="tags tags--accent2">
-                            <span class="tag">ESP32 Firmware (C/C++)</span>
-                            <span class="tag">BLE</span>
-                            <span class="tag">I2C / SPI</span>
-                            <span class="tag">ADC / DAC Interfacing</span>
-                            <span class="tag">PWM / BLDC Motor Drive</span>
-                            <span class="tag">EAGLE (Schematic &amp; PCB Layout)</span>
-                            <span class="tag">Fusion 360</span>
-                            <span class="tag">Component Selection</span>
-                            <span class="tag">VHDL (ModelSim)</span>
-                            <span class="tag">FPGA</span>
-                            <span class="tag">Soldering &amp; Rework</span>
-                        </div>
-                    </div>
-
-                    <!-- Programming -->
-                    <div class="panel skill-card reveal" data-delay="3">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                            Programming &amp; Software
-                        </h2>
-                        <div class="tags tags--accent2">
-                            <span class="tag">Python (NumPy, OpenCV)</span>
-                            <span class="tag">C</span>
-                            <span class="tag">C++</span>
-                            <span class="tag">MATLAB</span>
-                            <span class="tag">Git</span>
-                            <span class="tag">Test Automation</span>
-                            <span class="tag">Arduino IDE</span>
-                            <span class="tag">LaTeX (Overleaf)</span>
-                        </div>
-                    </div>
-
-                    <!-- Lab & test -->
-                    <div class="panel skill-card reveal">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6.5L4.2 17A2 2 0 0 0 6 20h12a2 2 0 0 0 1.8-3L15 8.5V2"/><line x1="8" y1="2" x2="16" y2="2"/></svg>
-                            Lab &amp; Test
-                        </h2>
-                        <div class="tags">
-                            <span class="tag">Oscilloscope</span>
-                            <span class="tag">Spectrum Analyzer</span>
-                            <span class="tag">Function Generator</span>
-                            <span class="tag">DC Power Supply</span>
-                            <span class="tag">Multimeter</span>
-                            <span class="tag">Anemometer</span>
-                            <span class="tag">AutoCAD (DWG/DXF)</span>
-                            <span class="tag">Blue UAS / NDAA Sourcing</span>
-                        </div>
-                    </div>
-
-                    <!-- Technical communication -->
-                    <div class="panel skill-card reveal">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                            Technical Communication
-                        </h2>
-                        <div class="tags">
-                            <span class="tag">Technical Writing</span>
-                            <span class="tag">User Manuals</span>
-                            <span class="tag">Workshop Instruction</span>
-                            <span class="tag">Proposal Writing</span>
-                            <span class="tag">Presentations</span>
-                        </div>
-                    </div>
-
-                    <!-- Languages -->
-                    <div class="panel skill-card reveal" data-delay="1">
-                        <h2>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                            Languages
-                        </h2>
-                        <div class="tags">
-                            <span class="tag">English (Native)</span>
-                            <span class="tag">Spanish (Native)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="panel reveal" style="margin-top:1.6rem">
-                    <span class="panel-tag">&sect; Coursework</span>
-                    <h2>Relevant coursework</h2>
-                    <span class="course-label">Completed</span>
-                    <ul class="course-list">
-                        <li>Digital Logic</li>
-                        <li>DC &amp; AC Circuit Analysis</li>
-                        <li>Programming &amp; Embedded Systems</li>
-                        <li>Linear Algebra with Probability &amp; Statistics</li>
-                        <li>Computer Organization (VHDL)</li>
-                        <li>Signals &amp; Systems I</li>
-                    </ul>
-                    <span class="course-label">In progress / planned</span>
-                    <ul class="course-list is-planned">
-                        <li>Electronics I (Spring 2027)</li>
-                        <li>Digital Signal Processing</li>
-                        <li>Communication Systems</li>
-                        <li>Control Systems</li>
-                        <li>Electromagnetics</li>
+        <div class="skill-rows">
+                <div class="skill-row">
+                    <h2>Physical AI &amp; Simulation</h2>
+                    <ul>
+                        <li>NVIDIA Isaac Sim</li>
+                        <li>Synthetic Data Generation</li>
+                        <li>LLM API Integration (Claude API)</li>
+                        <li>Claude Code</li>
                     </ul>
                 </div>
-            </div>
+                <div class="skill-row">
+                    <h2>RF &amp; Electronic Warfare</h2>
+                    <ul>
+                        <li>RF Communication-Jamming Systems</li>
+                        <li>Spectrum Analysis</li>
+                        <li>Antenna Handling &amp; Field Setup</li>
+                        <li>RF Test Procedures</li>
+                    </ul>
+                </div>
+                <div class="skill-row">
+                    <h2>Sensors &amp; Signal Processing</h2>
+                    <ul>
+                        <li>6-Axis IMU Sensor Fusion</li>
+                        <li>Channel Coding &amp; BER Analysis</li>
+                        <li>Detection Threshold Tuning</li>
+                        <li>Sensor Calibration</li>
+                        <li>GPS Filtering</li>
+                        <li>False-Positive Rejection</li>
+                        <li>EEG / Biopotential Recording</li>
+                        <li>Passive Filtering</li>
+                        <li>Signal Conditioning</li>
+                        <li>Design of Experiments</li>
+                    </ul>
+                </div>
+                <div class="skill-row">
+                    <h2>Embedded &amp; Hardware</h2>
+                    <ul>
+                        <li>ESP32 Firmware (C/C++)</li>
+                        <li>BLE</li>
+                        <li>I2C / SPI</li>
+                        <li>ADC / DAC Interfacing</li>
+                        <li>PWM / BLDC Motor Drive</li>
+                        <li>EAGLE (Schematic &amp; PCB Layout)</li>
+                        <li>Fusion 360</li>
+                        <li>Component Selection</li>
+                        <li>VHDL (ModelSim)</li>
+                        <li>FPGA</li>
+                        <li>Soldering &amp; Rework</li>
+                    </ul>
+                </div>
+                <div class="skill-row">
+                    <h2>Programming &amp; Software</h2>
+                    <ul>
+                        <li>Python (NumPy, OpenCV)</li>
+                        <li>C</li>
+                        <li>C++</li>
+                        <li>MATLAB</li>
+                        <li>Git</li>
+                        <li>Test Automation</li>
+                        <li>Arduino IDE</li>
+                        <li>LaTeX (Overleaf)</li>
+                    </ul>
+                </div>
+                <div class="skill-row">
+                    <h2>Lab &amp; Test</h2>
+                    <ul>
+                        <li>Oscilloscope</li>
+                        <li>Spectrum Analyzer</li>
+                        <li>Function Generator</li>
+                        <li>DC Power Supply</li>
+                        <li>Multimeter</li>
+                        <li>Anemometer</li>
+                        <li>AutoCAD (DWG/DXF)</li>
+                        <li>Blue UAS / NDAA Sourcing</li>
+                    </ul>
+                </div>
+                <div class="skill-row">
+                    <h2>Technical Communication</h2>
+                    <ul>
+                        <li>Technical Writing</li>
+                        <li>User Manuals</li>
+                        <li>Workshop Instruction</li>
+                        <li>Proposal Writing</li>
+                        <li>Presentations</li>
+                    </ul>
+                </div>
+                <div class="skill-row">
+                    <h2>Languages</h2>
+                    <ul>
+                        <li>English (Native)</li>
+                        <li>Spanish (Native)</li>
+                    </ul>
+                </div>
+        </div>
+
+        <section class="section split">
+            <h2 class="section-title">Relevant coursework</h2>
+            <dl class="facts">
+                <div>
+                    <dt>Completed</dt>
+                    <dd>Digital Logic, DC &amp; AC Circuit Analysis, Programming &amp; Embedded Systems, Linear Algebra with Probability &amp; Statistics, Computer Organization (VHDL), Signals &amp; Systems I</dd>
+                </div>
+                <div>
+                    <dt>In progress and planned</dt>
+                    <dd>Electronics I (Spring 2027), Digital Signal Processing, Communication Systems, Control Systems, Electromagnetics</dd>
+                </div>
+            </dl>
         </section>
-    </main>
+    </div>
+</main>
 </BaseLayout>
+
+<style>
+    .skill-rows { margin-top: var(--space-7); }
+</style>

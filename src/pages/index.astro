@@ -1,7 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroScan from '../components/HeroScan.astro';
 import FlagshipVideo from '../components/FlagshipVideo.astro';
+import { LENSES } from '../lib/lenses';
 
 // Person schema, carried over verbatim from the hand-written site.
 const personSchema = {
@@ -38,6 +40,24 @@ const personSchema = {
             "https://github.com/caberobertson"
         ]
     };
+
+// The three teams this work is relevant to, with the first few projects for
+// each, read from the collection so the list can never go stale.
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const audiences = LENSES.filter((l) => l.id !== 'all').map((l) => {
+    const items = projects.filter((p) => (p.data.audiences as readonly string[]).includes(l.id));
+    return { ...l, total: items.length, first: items.slice(0, 3).map((p) => p.data.title) };
+});
+
+const photos = [
+    { src: 'award-rotterdam.jpg', w: 1400, h: 1185, alt: 'Holding the IEEE SENSORS 2026 MYOSA Competition Master Award certificate in front of the conference backdrop in Rotterdam', cap: 'First place, IEEE MYOSA 6.0, Rotterdam' },
+    { src: 'photo6.jpg', w: 1400, h: 1050, alt: 'Wearing a NeuroPawn EEG headset at the senior capstone meet and greet, beside the low-cost EEG electrode project poster', cap: 'NeuroPawn capstone meet and greet' },
+    { src: 'photo5.jpg', w: 1400, h: 1120, alt: 'Attending the 2026 E-Council Banquet representing IEEE', cap: 'Most Improved Student Organization Award' },
+    { src: 'photo4.jpg', w: 1400, h: 1050, alt: 'Demonstrating my Brain-Computer Interface kit to attendees', cap: 'El Paso Science Festival 2026' },
+    { src: 'photo2.jpg', w: 1049, h: 1010, alt: 'IEEE Rising Stars Conference 2026', cap: 'IEEE Rising Stars Conference 2026' },
+    { src: 'photo1.jpg', w: 1080, h: 630, alt: 'A resume workshop I hosted for students prior to a career fair', cap: 'Resume workshop before the career fair' },
+    { src: 'photo3.jpg', w: 896, h: 616, alt: 'IEEE chapter meeting with over 30 attendees', cap: 'IEEE meeting, 30+ attendees' },
+];
 ---
 
 <BaseLayout
@@ -48,218 +68,157 @@ const personSchema = {
 >
     <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
 <main id="main">
-        <!-- Scan strip. Replaces the previous two-column hero + spec block: the
-             old layout pushed the metrics and the flagship demo below the fold
-             on a phone. PROPOSED CHANGE, for review: the rotating typed role
-             line was retired in favour of one fixed identity line, since a
-             cycling string is harder to read in a 7-second scan. Its phrases
-             were: "RF & Embedded Systems" / "Sensor Fusion & Signal Processing"
-             / "EE Student @ NMSU" / "IEEE NMSU Vice President". The spec-block
-             rows (Role/Seeking/Graduation/Clearance/Location) are now the
-             single mono status line. -->
         <HeroScan />
 
-        <!-- At a glance. Directly under the hero: this is the section that says
-             what I have done, so it is the second thing a reader meets, ahead
-             of the demo. Five bullets, one per strand. The design
-             of experiments and channel-decoding lines that used to sit here
-             are on the Experience and Projects pages. -->
+        <!-- At a glance comes straight after the hero: it is the section that
+             says what I have done. Five rows, one per strand, each linking to
+             the page with the evidence. -->
         <section class="section">
-            <div class="container">
-                <div class="section-head reveal in">
-                    <span class="section-index">01</span>
-                    <h2 class="section-title">At a Glance</h2>
-                </div>
-                <p class="section-sub reveal in">Electrical Engineering student concentrating in Communications &amp; Signal Processing, with hands-on RF, embedded, sensor-fusion, and simulation work across four engineering roles.</p>
-
-                <div class="chip-row reveal in">
-                    <span class="chip"><strong>U.S. Person</strong>, ITAR/EAR eligible</span>
-                    <span class="chip">Eligible for U.S. security clearance</span>
-                    <span class="chip">Available Summer 2027</span>
-                    <span class="chip">Open to relocation</span>
+            <div class="container split">
+                <div>
+                    <h2 class="section-title">At a glance</h2>
+                    <p class="section-sub">Electrical Engineering student concentrating in Communications &amp; Signal Processing, with hands-on RF, embedded, sensor-fusion, and simulation work across four engineering roles.</p>
+                    <ul class="plain-list glance-facts">
+                        <li>U.S. Person, ITAR/EAR eligible</li>
+                        <li>Eligible for U.S. security clearance</li>
+                        <li>Available Summer 2027</li>
+                        <li>Open to relocation</li>
+                    </ul>
                 </div>
 
-                <ul class="highlight-list reveal in">
-                    <li><span class="hl-mark">EMBEDDED</span><span>Own the <strong>ESP32/MPU6050 detection firmware</strong> on CrashGuard, <strong>first place at IEEE MYOSA 6.0</strong>, recovering dynamic acceleration from raw accelerometer counts and tuning the threshold and confirmation window so ordinary handling cannot raise a false alert.</span></li>
-                    <li><span class="hl-mark">SIM</span><span>Use <strong>NVIDIA Isaac Sim</strong> at ETV America to generate <strong>synthetic training data</strong> of meteoroid crater damage on satellites, used to train the company's model for autonomous inspection and maintenance.</span></li>
-                    <li><span class="hl-mark">RF</span><span>Built and fielded a <strong>$219 RF communication-jamming demonstrator</strong> for law-enforcement and defense clients, ~56% cheaper than the $500 setup it replaced.</span></li>
-                    <li><span class="hl-mark">NEURO</span><span>Initiated the partnership with <strong>NeuroPawn Biotechnologies</strong>, wrote the proposal and IRB protocol that made it an approved senior capstone, and lead the five-person team validating a low-cost dry EEG electrode.</span></li>
-                    <li><span class="hl-mark">LEAD</span><span><strong>Chair of the IEEE NMSU Student Chapter</strong>. Grew membership from 10 to 40+ and lead a $50,000 fundraising initiative for the ECE department.</span></li>
+                <ul class="highlight-list">
+                    <li>
+                        <h3>Embedded</h3>
+                        <p>Own the <strong>ESP32/MPU6050 detection firmware</strong> on CrashGuard, <strong>first place at IEEE MYOSA 6.0</strong>, recovering dynamic acceleration from raw accelerometer counts and tuning the threshold and confirmation window so ordinary handling cannot raise a false alert. <a href="/crashguard.html">CrashGuard</a></p>
+                    </li>
+                    <li>
+                        <h3>Simulation</h3>
+                        <p>Use <strong>NVIDIA Isaac Sim</strong> at ETV America to generate <strong>synthetic training data</strong> of meteoroid crater damage on satellites, used to train the company's model for autonomous inspection and maintenance. <a href="/projects/synthetic-inspection-data.html">Synthetic data</a></p>
+                    </li>
+                    <li>
+                        <h3>RF</h3>
+                        <p>Built and fielded a <strong>$219 RF communication-jamming demonstrator</strong> for law-enforcement and defense clients, ~56% cheaper than the $500 setup it replaced. <a href="/projects/rf-jamming-demonstrator.html">RF demonstrator</a></p>
+                    </li>
+                    <li>
+                        <h3>Neurotech</h3>
+                        <p>Initiated the partnership with <strong>NeuroPawn Biotechnologies</strong>, wrote the proposal and IRB protocol that made it an approved senior capstone, and lead the five-person team validating a low-cost dry EEG electrode. <a href="/projects/neuropawn-eeg-electrode.html">EEG electrode</a></p>
+                    </li>
+                    <li>
+                        <h3>Leadership</h3>
+                        <p><strong>Chair of the IEEE NMSU Student Chapter</strong>. Grew membership from 10 to 40+ and lead a $50,000 fundraising initiative for the ECE department. <a href="/experience.html#leadership">Leadership</a></p>
+                    </li>
                 </ul>
             </div>
         </section>
 
-        <FlagshipVideo index="02" />
+        <FlagshipVideo />
 
-        <!-- About + Education -->
         <section class="section">
-            <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">03</span>
-                    <h2 class="section-title">About Me</h2>
-                </div>
-                <div class="grid-2 about-grid">
-                    <div class="panel about-card reveal">
-                        <span class="panel-tag">&sect; About</span>
-                        <p>I am an Electrical Engineering student concentrating in <strong>Communications &amp; Signal Processing</strong> at <strong>New Mexico State University</strong> (expected May 2028). My work centers on building real-time embedded systems that turn noisy sensor data into reliable device actions (sensor-fusion firmware, BLE device links, and decoding pipelines) across three engineering internships and a signal-processing research assistantship. Each role is written up on the <a href="/experience.html">Experience</a> page.</p>
+            <div class="container split">
+                <h2 class="section-title">About me</h2>
+                <div class="about-card">
+                    <p>I am an Electrical Engineering student concentrating in <strong>Communications &amp; Signal Processing</strong> at <strong>New Mexico State University</strong> (expected May 2028). My work centers on building real-time embedded systems that turn noisy sensor data into reliable device actions (sensor-fusion firmware, BLE device links, and decoding pipelines) across three engineering internships and a signal-processing research assistantship. Each role is written up on the <a href="/experience.html">Experience</a> page.</p>
 
-                        <h3>Leadership</h3>
-                        <ul>
-                            <li>Chair, IEEE NMSU Student Chapter, since Nov 2026</li>
-                            <li>Vice President, Oct 2024 – Nov 2026</li>
-                            <li>Grew active membership: 10 &rarr; 40+</li>
-                            <li>Lead, $50K department fundraising initiative</li>
-                        </ul>
-                    </div>
-                    <div class="panel edu-card reveal" data-delay="1">
-                        <span class="panel-tag accent">&sect; Edu</span>
-                        <h3>Education</h3>
-                        <p class="edu-degree">B.S. Electrical Engineering</p>
-                        <p class="edu-meta">New Mexico State University<br>Concentration: Communications &amp; Signal Processing<br>Expected: May 2028</p>
-
-                        <span class="course-label">Completed coursework</span>
-                        <ul class="course-list">
-                            <li>Digital Logic</li>
-                            <li>DC &amp; AC Circuit Analysis</li>
-                            <li>Programming &amp; Embedded Systems</li>
-                            <li>Linear Algebra w/ Probability &amp; Statistics</li>
-                            <li>Computer Organization (VHDL)</li>
-                            <li>Signals &amp; Systems I</li>
-                        </ul>
-
-                        <span class="course-label">In progress / planned</span>
-                        <ul class="course-list is-planned">
-                            <li>Electronics I (Spring 2027)</li>
-                            <li>Digital Signal Processing</li>
-                            <li>Communication Systems</li>
-                            <li>Control Systems</li>
-                            <li>Electromagnetics</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Photo Gallery -->
-                <div class="gallery-section reveal">
-                    <h3 class="gallery-title">// experience spotlight</h3>
-                    <div class="slider-container" role="group" aria-label="Photo gallery">
-                        <div class="slider-track">
-                            <figure class="slide" style="--slide-bg:url('/award-rotterdam.jpg')">
-                                <img src="award-rotterdam.jpg" alt="Holding the IEEE SENSORS 2026 MYOSA Competition Master Award certificate in front of the conference backdrop in Rotterdam" loading="lazy" decoding="async" width="1400" height="1185">
-                                <figcaption class="slide-caption"><span class="fig-num">FIG.01</span> First Place, IEEE MYOSA 6.0 &middot; IEEE SENSORS 2026, Rotterdam</figcaption>
-                            </figure>
-                            <figure class="slide" data-bg="/photo5.jpg">
-                                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="photo5.jpg" alt="Attending the 2026 E-Council Banquet representing IEEE" decoding="async" width="1400" height="1120">
-                                <figcaption class="slide-caption"><span class="fig-num">FIG.02</span> Most Improved Student Organization Award</figcaption>
-                            </figure>
-                            <figure class="slide" data-bg="/photo6.jpg">
-                                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="photo6.jpg" alt="Wearing a NeuroPawn EEG headset at the senior capstone meet and greet, beside the low-cost EEG electrode project poster" decoding="async" width="1400" height="1050">
-                                <figcaption class="slide-caption"><span class="fig-num">FIG.03</span> NeuroPawn Capstone Meet &amp; Greet</figcaption>
-                            </figure>
-                            <figure class="slide" data-bg="/photo4.jpg">
-                                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="photo4.jpg" alt="Demonstrating my Brain-Computer Interface kit to attendees" decoding="async" width="1400" height="1050">
-                                <figcaption class="slide-caption"><span class="fig-num">FIG.04</span> El Paso Science Festival 2026</figcaption>
-                            </figure>
-                            <figure class="slide" data-bg="/photo1.jpg">
-                                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="photo1.jpg" alt="A resume workshop I hosted for students prior to a career fair" decoding="async" width="1080" height="630">
-                                <figcaption class="slide-caption"><span class="fig-num">FIG.05</span> Resume Workshop</figcaption>
-                            </figure>
-                            <figure class="slide" data-bg="/photo2.jpg">
-                                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="photo2.jpg" alt="IEEE Rising Stars Conference 2026" decoding="async" width="1049" height="1010">
-                                <figcaption class="slide-caption"><span class="fig-num">FIG.06</span> IEEE Rising Stars Conference 2026</figcaption>
-                            </figure>
-                            <figure class="slide" data-bg="/photo3.jpg">
-                                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="photo3.jpg" alt="IEEE chapter meeting with over 30 attendees" decoding="async" width="896" height="616">
-                                <figcaption class="slide-caption"><span class="fig-num">FIG.07</span> IEEE Meeting: 30+ Attendees</figcaption>
-                            </figure>
+                    <div class="about-cols">
+                        <div>
+                            <h3>Education</h3>
+                            <ul class="plain-list">
+                                <li><strong>B.S. Electrical Engineering</strong></li>
+                                <li>New Mexico State University</li>
+                                <li>Communications &amp; Signal Processing</li>
+                                <li>Expected May 2028</li>
+                            </ul>
                         </div>
-                        <button type="button" class="slider-btn prev" aria-label="Previous slide">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-                        </button>
-                        <button type="button" class="slider-btn next" aria-label="Next slide">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                        </button>
-                        <div class="dots-container"></div>
+                        <div>
+                            <h3>Leadership</h3>
+                            <ul class="plain-list">
+                                <li><strong>Chair, IEEE NMSU Student Chapter</strong>, since Nov 2026</li>
+                                <li>Vice President, Oct 2024 – Nov 2026</li>
+                                <li>Grew active membership from 10 to 40+</li>
+                                <li>Lead, $50K department fundraising initiative</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Coursework completed</h3>
+                            <p>Digital Logic, DC &amp; AC Circuit Analysis, Programming &amp; Embedded Systems, Linear Algebra w/ Probability &amp; Statistics, Computer Organization (VHDL), Signals &amp; Systems I</p>
+                        </div>
+                        <div>
+                            <h3>In progress and planned</h3>
+                            <p>Electronics I (Spring 2027), Digital Signal Processing, Communication Systems, Control Systems, Electromagnetics</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Where to go next -->
+        <!-- Photos. One height, natural widths, nothing cropped. -->
+        <section class="section" aria-labelledby="photos-title">
+            <div class="container strip-head">
+                <h2 class="section-title" id="photos-title">Photos</h2>
+                <div class="strip-nav">
+                    <button type="button" class="icon-btn" data-strip="-1" aria-label="Previous photos">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-strip="1" aria-label="More photos">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="strip" role="group" aria-labelledby="photos-title" tabindex="0">
+                {photos.map((p) => (
+                    <figure>
+                        <img src={`/${p.src}`} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
+                        <figcaption>{p.cap}</figcaption>
+                    </figure>
+                ))}
+            </div>
+        </section>
+
+        <!-- Ordinary links, so they work with or without scripting; the
+             projects page reads the filter from the address on load. -->
         <section class="section">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">04</span>
-                    <h2 class="section-title">Where to Go Next</h2>
-                </div>
-                <p class="section-sub reveal">Short on time? Each page below stands on its own.</p>
-
-                <!-- Three audiences, weighted equally. These are ordinary links,
-                     so they work with or without scripting; the projects page
-                     reads the lens on load. -->
-                <p class="lens-jump reveal">
-                    <span class="lens-jump-label">Hiring for</span>
-                    <a href="/projects.html?lens=defense">defense &amp; aerospace</a>
-                    <a href="/projects.html?lens=bigtech">big tech hardware</a>
-                    <a href="/projects.html?lens=neurotech">neurotech &amp; BCI</a>
-                </p>
-
-                <div class="jump-grid reveal">
-                    <a href="/crashguard.html" class="jump-card">
-                        <span class="jump-index">01 &middot; Flagship</span>
-                        <h3>CrashGuard</h3>
-                        <p>First place at IEEE MYOSA 6.0, IEEE SENSORS 2026. Full technical write-up: sensor fusion, detection thresholds, and the signal-to-action chain, with a prototype video.</p>
-                    </a>
-                    <a href="/experience.html" class="jump-card">
-                        <span class="jump-index">02 &middot; Track record</span>
-                        <h3>Experience</h3>
-                        <p>Four engineering roles across defense RF, unmanned systems production, motor drive, and communications research.</p>
-                    </a>
-                    <a href="/skills.html" class="jump-card">
-                        <span class="jump-index">03 &middot; Capability</span>
-                        <h3>Skills</h3>
-                        <p>RF and electronic warfare, sensor fusion and DSP, embedded firmware, PCB design, and lab &amp; test instrumentation.</p>
-                    </a>
-                    <a href="/Cabe_Robertson_Resume.pdf" target="_blank" class="jump-card">
-                        <span class="jump-index">04 &middot; One page</span>
-                        <h3>Resume (PDF)</h3>
-                        <p>The same track record on a single page, for application uploads and quick reference.</p>
-                    </a>
-                </div>
+                <h2 class="section-title">Find the work closest to your team</h2>
+                <ul class="teams">
+                    {audiences.map((a) => (
+                        <li>
+                            <h3><a href={`/projects.html?lens=${a.id}`}>{a.label}</a></h3>
+                            <p>{a.blurb}</p>
+                            <ul class="plain-list">
+                                {a.first.map((t) => <li>{t}</li>)}
+                                {a.total > a.first.length && <li>and {a.total - a.first.length} more</li>}
+                            </ul>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     </main>
 </BaseLayout>
 
 <style>
-    .lens-jump {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px 10px;
-        margin: 0 0 var(--space-5);
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-    }
+    .glance-facts { margin-top: var(--space-5); font-weight: 600; }
 
-    .lens-jump-label {
-        color: var(--accent);
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        font-size: max(10.5px, 0.7rem);
-    }
+    .highlight-list { list-style: none; margin: 0; padding: 0; }
+    .highlight-list li { display: grid; gap: var(--space-1) var(--space-5); padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+    .highlight-list li:first-child { border-top: none; padding-top: 0.3rem; }
+    .highlight-list h3 { font-size: 1.4rem; }
+    .highlight-list p { margin: 0; }
+    .highlight-list a { white-space: nowrap; font-weight: 600; }
 
-    .lens-jump a {
-        color: var(--ink-dim);
-        text-decoration: none;
-        border: 1px solid var(--line);
-        padding: 5px 10px;
-        transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
-    }
+    .about-card > p { margin: 0; font-size: 1.28rem; line-height: 1.5; }
+    .about-cols { display: grid; gap: var(--space-6) var(--space-7); margin-top: var(--space-6); }
+    .about-cols h3 { margin-bottom: var(--space-2); font-size: 1.25rem; }
+    .about-cols p { margin: 0; }
 
-    .lens-jump a:hover,
-    .lens-jump a:focus-visible { border-color: var(--accent); color: var(--ink); }
+    .teams { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-6) var(--space-7); }
+    .teams h3 { font-size: 1.5rem; }
+    .teams p { margin: var(--space-2) 0 var(--space-3); color: var(--ink-dim); }
+    .teams .plain-list li + li { margin-top: 0.15rem; }
 
-    @media (prefers-reduced-motion: reduce) {
-        .lens-jump a { transition: none; }
+    @media (min-width: 640px) {
+        .highlight-list li { grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; }
+        .about-cols { grid-template-columns: 1fr 1fr; }
+        .teams { grid-template-columns: repeat(3, 1fr); }
     }
 </style>

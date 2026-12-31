@@ -1,7 +1,7 @@
 /* ==========================================================================
    Cabe Robertson, portfolio interactions
-   Theme toggle · mobile nav · scroll reveal · typed hero · scroll progress ·
-   photo slider · command palette · back-to-top · clipboard
+   Theme toggle, mobile nav, photo strip, contents highlight, command palette,
+   back to top, clipboard
    ========================================================================== */
 (() => {
     'use strict';
@@ -17,23 +17,19 @@
         window.dispatchEvent(new CustomEvent('themechange'));
     };
 
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme) document.documentElement.dataset.theme = storedTheme;
-
     // Follow the OS while the visitor has not made a choice of their own. Once
     // they press the toggle, localStorage holds the answer and the system
     // preference stops overriding it.
-    const systemLight = window.matchMedia('(prefers-color-scheme: light)');
-    systemLight.addEventListener?.('change', (e) => {
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    systemDark.addEventListener?.('change', (e) => {
         if (localStorage.getItem('theme')) return;
-        document.documentElement.dataset.theme = e.matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
         window.dispatchEvent(new CustomEvent('themechange'));
     });
 
     const toggleTheme = () => {
-        // Default (no attribute set) is the dark "CRT" theme, so unset must resolve to 'dark'.
-        const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-        applyTheme(current === 'light' ? 'dark' : 'light');
+        const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
     };
 
     $('#theme-toggle')?.addEventListener('click', toggleTheme);
@@ -46,126 +42,38 @@
         burger.setAttribute('aria-expanded', String(open));
     });
 
-    /* ---------- Scroll reveal ---------- */
-    const revealEls = $$('.reveal');
-    if (revealEls.length && 'IntersectionObserver' in window && !reducedMotion) {
+    /* ---------- Photo strip ----------
+       The strip is an ordinary scrolling element, so touch, trackpad and
+       keyboard already work. The buttons move it by most of a screen and go
+       inactive at either end. */
+    const strip = $('.strip');
+    if (strip) {
+        const [prev, next] = [$('[data-strip="-1"]'), $('[data-strip="1"]')];
+        const sync = () => {
+            prev.disabled = strip.scrollLeft < 8;
+            next.disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
+        };
+        [prev, next].forEach((btn) => btn.addEventListener('click', () => {
+            strip.scrollBy({ left: Number(btn.dataset.strip) * strip.clientWidth * 0.7, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }));
+        strip.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        window.addEventListener('load', sync);
+        sync();
+    }
+
+    /* ---------- Contents list: mark the section being read ---------- */
+    const tocLinks = $$('.doc-toc a[href^="#"]');
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+        const byId = new Map(tocLinks.map((a) => [a.getAttribute('href').slice(1), a]));
         const io = new IntersectionObserver((entries) => {
             entries.forEach((e) => {
-                if (e.isIntersecting) {
-                    e.target.classList.add('in');
-                    io.unobserve(e.target);
-                }
+                if (!e.isIntersecting) return;
+                tocLinks.forEach((a) => a.removeAttribute('aria-current'));
+                byId.get(e.target.id)?.setAttribute('aria-current', 'true');
             });
-        }, { threshold: 0.12 });
-        revealEls.forEach((el) => io.observe(el));
-    } else {
-        revealEls.forEach((el) => el.classList.add('in'));
-    }
-
-    /* ---------- Typed hero line ---------- */
-    const typedTarget = $('#typed-text');
-    if (typedTarget) {
-        const phrases = JSON.parse(typedTarget.dataset.phrases || '[]');
-        if (reducedMotion || !phrases.length) {
-            typedTarget.textContent = phrases[0] || '';
-        } else {
-            let phrase = 0, char = 0, deleting = false;
-            const tick = () => {
-                const current = phrases[phrase];
-                char += deleting ? -1 : 1;
-                typedTarget.textContent = current.slice(0, char);
-                let delay = deleting ? 32 : 62;
-                if (!deleting && char === current.length) { delay = 2100; deleting = true; }
-                else if (deleting && char === 0) { deleting = false; phrase = (phrase + 1) % phrases.length; delay = 350; }
-                setTimeout(tick, delay);
-            };
-            tick();
-        }
-    }
-
-    /* ---------- Photo slider ---------- */
-    const track = $('.slider-track');
-    if (track) {
-        const slides = $$('.slide', track);
-        const container = $('.slider-container');
-        const dotsBox = $('.dots-container');
-        let index = 0;
-        let autoplay;
-
-        // Build dots to match the number of slides
-        slides.forEach((_, i) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'dot' + (i === 0 ? ' active' : '');
-            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-            dot.addEventListener('click', () => goTo(i));
-            dotsBox.appendChild(dot);
-        });
-        const dots = $$('.dot', dotsBox);
-
-        // Only the first slide ships its photo and blurred backdrop in the
-        // HTML. The rest carry data-src / data-bg and are fetched when they are
-        // about to be shown, which took roughly 600 KB off the initial home
-        // page load. Nothing visible is deferred: slides 2 onward sit
-        // off-screen behind a translate until the visitor asks for them.
-        const hydrate = (i) => {
-            const slide = slides[(i + slides.length) % slides.length];
-            if (!slide || slide.dataset.loaded) return;
-            slide.dataset.loaded = '1';
-            const img = slide.querySelector('img[data-src]');
-            if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
-            if (slide.dataset.bg) slide.style.setProperty('--slide-bg', `url('${slide.dataset.bg}')`);
-        };
-
-        const goTo = (i) => {
-            index = (i + slides.length) % slides.length;
-            // The next one too, so an advance never waits on a fetch.
-            hydrate(index);
-            hydrate(index + 1);
-            track.style.transform = `translateX(-${index * 100}%)`;
-            dots.forEach((d, j) => d.classList.toggle('active', j === index));
-        };
-
-        // Prefetch the second slide, but only once the page has gone quiet.
-        // Doing it during load put a 225 KB image on the wire alongside the
-        // fonts and pushed first paint out by roughly a second.
-        const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
-        idle(() => hydrate(1));
-
-        const startAutoplay = () => {
-            if (reducedMotion) return;
-            clearInterval(autoplay);
-            autoplay = setInterval(() => goTo(index + 1), 5000);
-        };
-
-        $('.slider-btn.prev')?.addEventListener('click', () => { goTo(index - 1); startAutoplay(); });
-        $('.slider-btn.next')?.addEventListener('click', () => { goTo(index + 1); startAutoplay(); });
-
-        container.addEventListener('mouseenter', () => clearInterval(autoplay));
-        container.addEventListener('mouseleave', startAutoplay);
-        document.addEventListener('visibilitychange', () => {
-            document.hidden ? clearInterval(autoplay) : startAutoplay();
-        });
-
-        // Touch swipe
-        let touchX = null;
-        container.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-        container.addEventListener('touchend', (e) => {
-            if (touchX === null) return;
-            const dx = e.changedTouches[0].clientX - touchX;
-            if (Math.abs(dx) > 45) goTo(index + (dx < 0 ? 1 : -1));
-            touchX = null;
-            startAutoplay();
-        }, { passive: true });
-
-        // Keyboard support when the slider is focused/hovered
-        container.setAttribute('tabindex', '0');
-        container.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') { goTo(index - 1); startAutoplay(); }
-            if (e.key === 'ArrowRight') { goTo(index + 1); startAutoplay(); }
-        });
-
-        startAutoplay();
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
     }
 
     /* ---------- Back to top ---------- */
@@ -177,19 +85,6 @@
         backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
     }
 
-    /* ---------- Scroll progress bar ---------- */
-    const progress = $('#scroll-progress');
-    if (progress) {
-        const updateProgress = () => {
-            const h = document.documentElement;
-            const max = h.scrollHeight - h.clientHeight;
-            progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-        };
-        window.addEventListener('scroll', updateProgress, { passive: true });
-        window.addEventListener('resize', updateProgress);
-        updateProgress();
-    }
-
     /* ---------- Copy-to-clipboard chips ---------- */
     $$('[data-copy]').forEach((btn) => {
         btn.addEventListener('click', async (e) => {
@@ -198,7 +93,7 @@
             try {
                 await navigator.clipboard.writeText(btn.dataset.copy);
                 const old = btn.textContent;
-                btn.textContent = 'copied!';
+                btn.textContent = 'Copied';
                 setTimeout(() => { btn.textContent = old; }, 1400);
             } catch { /* clipboard unavailable */ }
         });

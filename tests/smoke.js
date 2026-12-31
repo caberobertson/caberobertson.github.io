@@ -61,8 +61,18 @@ for (const page of pages) {
         if (!fs.existsSync(path.join(root, file))) errs.push(`missing asset: ${src}`);
     }
 
-    // Assets referenced from inline style attributes, e.g. the gallery's
-    // --slide-bg custom property. These resolve against the *stylesheet's*
+    // Every responsive candidate too: a missing one only shows up at the one
+    // screen width that asks for it.
+    for (const el of doc.querySelectorAll('[srcset]')) {
+        for (const c of el.getAttribute('srcset').split(',')) {
+            const u = c.trim().split(/\s+/)[0];
+            if (/^(https?:|data:)/.test(u)) continue;
+            if (!fs.existsSync(path.join(root, u.replace(/^\//, '')))) errs.push(`missing srcset asset: ${u}`);
+        }
+    }
+
+    // Assets referenced from inline style attributes, e.g. a custom property
+    // holding a url(). These resolve against the *stylesheet's*
     // URL once var() is substituted, not the document's, so they must be
     // root-relative. A bare "photo1.jpg" silently 404s from /_astro/.
     for (const el of doc.querySelectorAll('[style*="url("]')) {
@@ -74,8 +84,8 @@ for (const page of pages) {
         }
     }
 
-    // Deferred gallery assets: the slider sets these from JS, so they get the
-    // same root-relative treatment and existence check as the inline styles.
+    // Deferred assets, set from JS, get the same root-relative treatment and
+    // existence check as the inline styles.
     for (const el of doc.querySelectorAll('[data-bg], img[data-src]')) {
         const u = el.getAttribute('data-bg') || el.getAttribute('data-src');
         if (/^(https?:|data:)/.test(u)) continue;
@@ -211,13 +221,13 @@ for (const page of pages) {
         const metrics = doc.querySelectorAll('.scan-metric').length;
         if (metrics < 3) errs.push(`expected 3-4 hero metrics, found ${metrics}`);
         if (!/ITAR/.test(doc.querySelector('.scan-facts')?.textContent || '')) errs.push('eligibility line missing from hero');
-        // The hero is the scan strip and nothing else: no widget beside the name.
-        if (doc.querySelector('.hero-scan canvas, .hero-scan button')) errs.push('the hero should hold no interactive widget');
+        // The hero is the name, the facts and the photo: no widget beside them.
+        if (doc.querySelector('.hero canvas, .hero button')) errs.push('the hero should hold no interactive widget');
         // The front page is a scan, not a biography. The summary comes
         // straight after the hero, stays short, and About is one paragraph;
         // anything longer belongs on the Experience page.
         const firstSection = doc.querySelector('main > section .section-title')?.textContent.trim();
-        if (firstSection !== 'At a Glance') errs.push(`the summary must follow the hero, found "${firstSection}" first`);
+        if (firstSection !== 'At a glance') errs.push(`the summary must follow the hero, found "${firstSection}" first`);
         const bullets = doc.querySelectorAll('.highlight-list li').length;
         if (bullets > 5) errs.push(`At a Glance is capped at 5 bullets, found ${bullets}`);
         const aboutParas = doc.querySelectorAll('.about-card > p').length;
@@ -232,23 +242,21 @@ for (const page of pages) {
         if (!facade) errs.push('flagship video facade missing');
         if (!facade?.getAttribute('data-video-id')) errs.push('facade has no video id');
         if (/youtube\.com\/embed/.test(html)) errs.push('home page ships a YouTube iframe before interaction');
-        // Slider controls must out-stack the slide contents. .slide img and
-        // .slide-caption carry z-index 1 and 2 to sit above the blurred
-        // backdrop; when .slide did not create a stacking context those leaked
-        // out and the photo swallowed every click on the prev/next arrows.
-        // jsdom has no layout, so assert the two invariants that prevent it.
-        const css = [...doc.querySelectorAll('style')].map((e) => e.textContent).join('\n');
-        if (!/\.slide\s*\{[^}]*isolation:\s*isolate/.test(css)) {
-            errs.push('.slide must set isolation:isolate or its z-indexes cover the slider controls');
-        }
-        const btnZ = css.match(/\.slider-btn\s*\{[^}]*z-index:\s*(\d+)/);
-        if (!btnZ || Number(btnZ[1]) < 3) {
-            errs.push('.slider-btn needs z-index >= 3 to stay above .slide-caption');
-        }
+        // The hero photo is part of the page: it needs its alt text and a
+        // size, so the text beside it does not jump when it loads.
+        const hero = doc.querySelector('.hero-photo img');
+        if (!hero) errs.push('hero photo missing');
+        else for (const attr of ['alt', 'width', 'height']) if (!hero.getAttribute(attr)) errs.push(`hero photo has no ${attr}`);
 
-        const slides = doc.querySelectorAll('.slide').length;
-        const dots = doc.querySelectorAll('.dots-container .dot').length;
-        if (dots !== slides) errs.push(`slider dots (${dots}) != slides (${slides})`);
+        // Photos are a plain scrolling strip: every photo is in the page with
+        // alt text and a caption, and the two buttons only scroll it.
+        const photos = [...doc.querySelectorAll('.strip figure')];
+        if (photos.length < 5) errs.push(`expected the photo strip, found ${photos.length} photos`);
+        for (const f of photos) {
+            if (!f.querySelector('img[alt]:not([alt=""])')) errs.push('strip photo has no alt text');
+            if (!f.querySelector('figcaption')?.textContent.trim()) errs.push('strip photo has no caption');
+        }
+        if (doc.querySelectorAll('button[data-strip][aria-label]').length !== 2) errs.push('photo strip needs its two labelled buttons');
         if (!doc.querySelector('script[type="application/ld+json"]')) errs.push('JSON-LD structured data missing');
     }
 

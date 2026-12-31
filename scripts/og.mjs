@@ -41,6 +41,8 @@ const TYPES = {
     '.woff2': 'font/woff2',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.avif': 'image/avif',
     '.svg': 'image/svg+xml',
 };
 

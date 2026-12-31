@@ -10,32 +10,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     ogCard="experience"
 >
 <main id="main">
-        <section class="section">
+        <section>
             <div class="container">
-                <div class="section-head reveal in">
-                    <span class="section-index">01</span>
-                    <h1 class="section-title">Professional Experience</h1>
+                <div class="page-head">
+                    <h1>Experience</h1>
+                    <p class="lead">Four engineering roles spanning defense RF hardware, simulation and unmanned systems production, embedded motor drive, and communications research.</p>
                 </div>
-                <p class="section-sub reveal in">Four engineering roles spanning defense RF hardware, simulation and unmanned systems production, embedded motor drive, and communications research.</p>
 
-                <div class="log">
+                <div class="log log--first">
                     <!-- ETV America -->
-                    <article class="log-entry reveal">
-                        <span class="log-index" aria-hidden="true">01</span>
+                    <article class="log-entry">
+                        <div class="log-side">
+                            <p class="log-date">Jul 2026 – Present</p>
+                            <p class="log-tools">NVIDIA Isaac Sim, Synthetic Data, Unmanned Systems, AutoCAD, Procurement / BOM, Blue UAS / NDAA, NASA SBIR</p>
+                        </div>
                         <div class="log-body">
-                            <div class="log-head">
-                                <h2>Electrical Engineering Intern &middot; Emerging Technology Ventures (ETV America)</h2>
-                                <span class="log-date">Jul 2026 – Present</span>
-                            </div>
-                            <div class="tags">
-                                <span class="tag">NVIDIA Isaac Sim</span>
-                                <span class="tag">Synthetic Data</span>
-                                <span class="tag">Unmanned Systems</span>
-                                <span class="tag">AutoCAD</span>
-                                <span class="tag">Procurement / BOM</span>
-                                <span class="tag">Blue UAS / NDAA</span>
-                                <span class="tag">NASA SBIR</span>
-                            </div>
+                            <h2>Emerging Technology Ventures (ETV America)</h2>
+                            <p class="log-org">Electrical Engineering Intern</p>
                             <ul>
                                 <!-- RELEASABILITY: please confirm ETV is comfortable publishing the
                                      dataset size and the label classes. Taken from the resume as written. -->
@@ -52,19 +43,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </article>
 
                     <!-- GILZ -->
-                    <article class="log-entry reveal">
-                        <span class="log-index" aria-hidden="true">02</span>
+                    <article class="log-entry">
+                        <div class="log-side">
+                            <p class="log-date">Mar 2026 – May 2026</p>
+                            <p class="log-tools">ESP32, BLDC Motors, PWM, Benchmarking</p>
+                        </div>
                         <div class="log-body">
-                            <div class="log-head">
-                                <h2>Electrical Engineering Intern &middot; <a href="https://www.gilz.co/" target="_blank" rel="noopener" class="company-link">GILZ LLC</a></h2>
-                                <span class="log-date">Mar 2026 – May 2026</span>
-                            </div>
-                            <div class="tags">
-                                <span class="tag">ESP32</span>
-                                <span class="tag">BLDC Motors</span>
-                                <span class="tag">PWM</span>
-                                <span class="tag">Benchmarking</span>
-                            </div>
+                            <h2><a href="https://www.gilz.co/" target="_blank" rel="noopener">GILZ LLC</a></h2>
+                            <p class="log-org">Electrical Engineering Intern</p>
                             <ul>
                                 <li>Reverse-engineered a commercial BLDC blower to characterize motor voltage/current ratings and PWM response, defining the electrical drive specification</li>
                                 <li>Programmed an ESP32 PWM controller (C / Arduino) adding 3 user-selectable speeds to a unit that shipped with no speed control</li>
@@ -74,45 +60,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     </article>
 
                     <!-- Mitchell Coding Group -->
-                    <article class="log-entry reveal">
-                        <span class="log-index" aria-hidden="true">03</span>
+                    <article class="log-entry">
+                        <div class="log-side">
+                            <p class="log-date">Aug 2025 – Feb 2026</p>
+                            <p class="log-tools">Python, MATLAB, Linear Algebra, Channel Coding</p>
+                        </div>
                         <div class="log-body">
-                            <div class="log-head">
-                                <h2>Research Assistant &middot; <a href="https://www.mitchellcoding.com/Group.html" target="_blank" rel="noopener" class="company-link">Mitchell Coding Group</a></h2>
-                                <span class="log-date">Aug 2025 – Feb 2026</span>
-                            </div>
-                            <div class="tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">MATLAB</span>
-                                <span class="tag">Linear Algebra</span>
-                                <span class="tag">Channel Coding</span>
-                            </div>
+                            <h2><a href="https://www.mitchellcoding.com/Group.html" target="_blank" rel="noopener">Mitchell Coding Group</a></h2>
+                            <p class="log-org">Research Assistant</p>
                             <ul>
                                 <li>Developed Python simulations of linear-algebra channel decoding, validating bit-error-rate performance across multiple encoding schemes under noise</li>
                                 <li>Automated multi-hour experiment runs over contrasting input bit-strings to verify decoder reliability, processing statistics and generating publication-quality figures in MATLAB</li>
                                 <li>Worked independently on an assigned research question over seven months, reporting results directly to the principal investigator</li>
                             </ul>
                             <div class="log-media">
-                                <img src="plot1.jpg" alt="MATLAB plot of channel decoding simulation results" loading="lazy" width="1012" height="643">
-                                <img src="plot2.jpg" alt="MATLAB plot visualizing experimental results" loading="lazy" width="973" height="632">
+                                <img src="/plot1.jpg" alt="MATLAB plot of channel decoding simulation results" loading="lazy" width="1012" height="643">
+                                <img src="/plot2.jpg" alt="MATLAB plot visualizing experimental results" loading="lazy" width="973" height="632">
                             </div>
                         </div>
                     </article>
 
                     <!-- Syndetix -->
-                    <article class="log-entry reveal">
-                        <span class="log-index" aria-hidden="true">04</span>
+                    <article class="log-entry">
+                        <div class="log-side">
+                            <p class="log-date">Apr 2025 – Aug 2025</p>
+                            <p class="log-tools">RF Systems, Hardware Prototyping, Technical Writing, Defense</p>
+                        </div>
                         <div class="log-body">
-                            <div class="log-head">
-                                <h2>Hardware Engineering Intern &middot; <a href="https://www.syndetix.com/" target="_blank" rel="noopener" class="company-link">Syndetix Incorporated</a></h2>
-                                <span class="log-date">Apr 2025 – Aug 2025</span>
-                            </div>
-                            <div class="tags">
-                                <span class="tag">RF Systems</span>
-                                <span class="tag">Hardware Prototyping</span>
-                                <span class="tag">Technical Writing</span>
-                                <span class="tag">Defense</span>
-                            </div>
+                            <h2><a href="https://www.syndetix.com/" target="_blank" rel="noopener">Syndetix Incorporated</a></h2>
+                            <p class="log-org">Hardware Engineering Intern</p>
                             <ul>
                                 <!-- RELEASABILITY: activity only. No ranges, frequencies or
                                      results are published, and none should be added. -->
@@ -129,29 +105,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </section>
 
         <!-- Leadership -->
-        <section class="section">
+        <section class="section" id="leadership">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">02</span>
-                    <h2 class="section-title">Leadership &amp; Involvement</h2>
-                </div>
-                <p class="section-sub reveal">Beyond internships, I lead initiatives that connect students with industry and grow our engineering community.</p>
+                <h2 class="section-title">Leadership and involvement</h2>
+                <p class="section-sub">Beyond internships, I lead initiatives that connect students with industry and grow our engineering community.</p>
 
-                <div class="log">
-                    <article class="log-entry reveal">
-                        <span class="log-index" aria-hidden="true">01</span>
+                <div class="log log--first">
+                    <article class="log-entry">
+                        <div class="log-side">
+                            <p class="log-date">Oct 2024 – Present</p>
+                            <p>Chair since Nov 2026</p>
+                            <p>Vice President, Oct 2024 – Nov 2026</p>
+                            <p class="log-tools">External Affairs, Fundraising, Industry Relations, Mentorship</p>
+                        </div>
                         <div class="log-body">
-                            <div class="log-head">
-                                <h2>Chair &middot; IEEE NMSU Student Chapter</h2>
-                                <span class="log-date">Oct 2024 – Present</span>
-                            </div>
-                            <p class="log-roles">Chair since Nov 2026 &middot; Vice President, Oct 2024 – Nov 2026</p>
-                            <div class="tags tags--accent">
-                                <span class="tag">External Affairs</span>
-                                <span class="tag">Fundraising</span>
-                                <span class="tag">Industry Relations</span>
-                                <span class="tag">Mentorship</span>
-                            </div>
+                            <h3>IEEE NMSU Student Chapter</h3>
+                            <p class="log-org">Chair</p>
                             <ul>
                                 <li>Lead a $50,000 fundraising initiative to revitalize the chapter and the entire Electrical &amp; Computer Engineering department</li>
                                 <li>Built the <a href="/ieee-bricks.html">Legacy Brick Project</a> behind it: bricks salvaged from Thomas &amp; Brown, the old ECE building, before its demolition are engraved and given to alumni giving at the $500 level, with chapter members producing each one from engraving file to machine shop for points toward the Rising Stars Conference delegation</li>
@@ -168,3 +137,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </section>
     </main>
 </BaseLayout>
+
+<style>
+    .log--first { margin-top: var(--space-7); }
+</style>

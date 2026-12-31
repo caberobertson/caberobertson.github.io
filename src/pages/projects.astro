@@ -6,8 +6,11 @@ import { LENSES } from '../lib/lenses';
 import { PERSON_REF, breadcrumbs, graph } from '../lib/schema';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const active = all.filter((p) => p.data.status === 'active');
-const complete = all.filter((p) => p.data.status !== 'active');
+// CrashGuard leads: it is the finished, award-winning build. Then what is in
+// progress, then the rest.
+const [flagship, ...rest] = all;
+const active = rest.filter((p) => p.data.status === 'active');
+const complete = rest.filter((p) => p.data.status !== 'active');
 
 // Counted at build time so a lens chip never advertises a result set it does
 // not have. A project can carry more than one audience, so these sum past the
@@ -48,8 +51,8 @@ const schema = graph(
 );
 
 const groups = [
-    { index: '02', title: 'In Progress', sub: 'Active builds, documented as they evolve.', items: active },
-    { index: '03', title: 'Selected Projects', sub: 'Hardware, signal processing, and embedded work, each with the numbers behind it.', items: complete },
+    { title: 'In progress', items: active },
+    { title: 'Completed', items: complete },
 ];
 ---
 
@@ -63,93 +66,63 @@ const groups = [
     <script is:inline type="application/ld+json" slot="head" set:html={schema} />
 
     <main id="main">
-        <section class="section section--lens">
-            <div class="container">
-                <div class="section-head reveal in">
-                    <span class="section-index">01</span>
-                    <h1 class="section-title">Projects</h1>
-                </div>
-                <p class="section-sub reveal in">
+        <div class="container">
+            <div class="page-head">
+                <h1>Projects</h1>
+                <p class="lead">
                     Hardware, RF, embedded and signal-processing work, each documented with the
                     constraints it was built under and the numbers it produced.
                 </p>
-                <LensFilter counts={counts} total={all.length} />
             </div>
-        </section>
+            <LensFilter counts={counts} total={all.length} />
 
-        <div data-lens-list>
-        {groups.map((g) => g.items.length > 0 && (
-            <section class="section section--group" data-lens-group>
-                <div class="container">
-                    <div class="section-head reveal in">
-                        <span class="section-index">{g.index}</span>
+            <div data-lens-list>
+                <section data-lens-group>
+                    <article class="lead-project" data-audiences={flagship.data.audiences.join(' ')}>
+                        <a class="lead-photo" href={href(flagship)} tabindex="-1" aria-hidden="true">
+                            <img src="/award-rotterdam.jpg" alt="" width="1400" height="1185" decoding="async" />
+                        </a>
+                        <div>
+                            <span class="badge badge--win">First place</span>
+                            <h2><a href={href(flagship)}>{flagship.data.title}</a></h2>
+                            <p class="proj-outcome">{flagship.data.outcome}</p>
+                            <p class="proj-tools">{flagship.data.tags.join(', ')}</p>
+                            <a class="btn btn-primary" href={href(flagship)}>Read the write-up</a>
+                        </div>
+                    </article>
+                </section>
+
+                {groups.map((g) => g.items.length > 0 && (
+                    <section class="proj-group" data-lens-group>
                         <h2 class="section-title">{g.title}</h2>
-                    </div>
-                    <p class="section-sub reveal in">{g.sub}</p>
+                        <ul class="proj-list">
+                            {g.items.map((p) => {
+                                const [m] = p.data.metrics;
+                                return (
+                                    <li class="proj-item" data-audiences={p.data.audiences.join(' ')}>
+                                        <div class="proj-text">
+                                            {/* The link covers the whole row, so the row is one
+                                                target, and its name is just the title. */}
+                                            <h3>{href(p) ? <a href={href(p)}>{p.data.title}</a> : p.data.title}</h3>
+                                            <p class="proj-outcome">{p.data.outcome}</p>
+                                            <p class="proj-tools">{p.data.tags.slice(0, 5).join(', ')}</p>
+                                        </div>
+                                        <div class="proj-side">
+                                            {m && <p class="proj-metric"><b>{m.value}</b> {m.label}</p>}
+                                            {p.data.period && <p class="proj-period">{p.data.period}</p>}
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </section>
+                ))}
+            </div>
 
-                    <ul class="proj-list">
-                        {g.items.map((p, i) => (
-                            <li
-                                class="proj-item reveal in"
-                                data-delay={String(Math.min(i, 3))}
-                                data-audiences={p.data.audiences.join(' ')}
-                            >
-                                {(() => {
-                                    const body = (
-                                        <>
-                                            <span class="proj-index" aria-hidden="true">{String(p.data.order).padStart(2, '0')}</span>
-                                            <span class="proj-body">
-                                                <span class="proj-head">
-                                                    <span class="proj-title">
-                                                        {p.data.title}
-                                                        {p.data.status === 'active' && <span class="wip-badge">In progress</span>}
-                                                    </span>
-                                                    {p.data.period && <span class="proj-period">{p.data.period}</span>}
-                                                </span>
-                                                <span class="proj-outcome">{p.data.outcome}</span>
-                                                <span class="tags">
-                                                    {p.data.tags.slice(0, 5).map((t) => <span class="tag">{t}</span>)}
-                                                </span>
-                                                {p.data.metrics.length > 0 && (
-                                                    <span class="proj-metrics">
-                                                        {p.data.metrics.slice(0, 3).map((m) => (
-                                                            <span class="proj-metric">
-                                                                <b>{m.value}</b> {m.label}
-                                                            </span>
-                                                        ))}
-                                                    </span>
-                                                )}
-                                                {!p.data.listOnly && (
-                                                    <span class="proj-foot">
-                                                        <span class="proj-cta">
-                                                            Read the write-up
-                                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                                                        </span>
-                                                    </span>
-                                                )}
-                                            </span>
-                                            {!p.data.listOnly && (
-                                                <span class="proj-chevron" aria-hidden="true">
-                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                                                </span>
-                                            )}
-                                        </>
-                                    );
-                                    return p.data.listOnly
-                                        ? <div class="proj-link proj-link--static">{body}</div>
-                                        : <a class="proj-link" href={href(p)}>{body}</a>;
-                                })()}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-        ))}
+            <p class="lens-none" data-lens-none hidden>
+                No projects carry that tag. <a href="/projects.html">Show everything</a>.
+            </p>
         </div>
-
-        <p class="lens-none" data-lens-none hidden>
-            No projects carry that tag. <a href="/projects.html">Show everything</a>.
-        </p>
     </main>
 
 </BaseLayout>
@@ -159,130 +132,64 @@ const groups = [
 </script>
 
 <style>
-    /* The lens sits directly above the first group, so the usual section
-       rhythm would open a gap the eye reads as a break in the page. */
-    .section--lens { padding-bottom: 0; }
-    .section--group { padding-top: var(--space-6); }
+    [data-lens-list] { padding-bottom: var(--space-8); }
+    .lens-none { padding-bottom: var(--space-8); }
 
-    .lens-none {
-        max-width: 1140px;
-        margin: 0 auto var(--space-8);
-        padding: 0 var(--space-4);
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-        color: var(--ink-dim);
-    }
+    .lead-project { display: grid; gap: var(--space-5) var(--space-7); margin-top: var(--space-6); align-items: center; }
+    .lead-photo { display: block; overflow: hidden; border-radius: var(--radius); }
+    .lead-photo img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 60% 40%; }
+    .lead-project h2 { margin-top: var(--space-4); font-size: clamp(2.1rem, 4.4vw, 3.1rem); letter-spacing: -0.02em; }
+    .lead-project h2 a { color: inherit; text-decoration: none; }
+    .lead-project h2 a:hover { color: var(--accent); }
+    .lead-project .proj-outcome { margin-top: var(--space-3); font-size: 1.25rem; }
+    .lead-project .btn { margin-top: var(--space-5); }
 
-    .lens-none a { color: var(--accent); }
+    .proj-group { padding-top: var(--space-8); }
+    .proj-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
 
-    .proj-list { list-style: none; padding: 0; margin: var(--space-5) 0 0; border-top: 1px solid var(--line); }
-
-    .proj-link {
+    .proj-item {
+        position: relative;
         display: grid;
-        /* Third column is the chevron: a persistent "this goes somewhere"
-           marker. Rows that only signalled on hover were being read as plain
-           text, which is a problem on touch, where there is no hover at all. */
-        grid-template-columns: 56px 1fr 28px;
-        gap: var(--space-4);
-        align-items: start;
-        padding: var(--space-5) var(--space-3);
-        margin: 0 calc(var(--space-3) * -1);
-        border-bottom: 1px solid var(--line);
-        text-decoration: none;
-        color: inherit;
-        transition: background 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+        gap: var(--space-3) var(--space-7);
+        padding: var(--space-5) 0;
+        border-top: 1px solid var(--line);
     }
 
-    .proj-link:hover,
-    .proj-link:focus-visible {
-        background: var(--hover-surface);
-        /* Left rule rather than a border: no reflow on hover. */
-        box-shadow: inset 3px 0 0 var(--accent);
+    .proj-item[hidden], .lead-project[hidden] { display: none; }
+
+    /* A soft plate under the pointer, wider than the text so nothing moves. */
+    .proj-item::before {
+        content: '';
+        position: absolute;
+        inset: -1px calc(var(--space-4) * -1);
+        z-index: -1;
+        border-radius: var(--radius);
+        background: transparent;
     }
 
-    .proj-chevron {
-        display: flex;
-        justify-content: flex-end;
-        color: var(--ink-dim);
-        transition: transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    .proj-item:hover::before, .proj-item:focus-within::before { background: var(--hover-surface); }
+    .proj-list { isolation: isolate; }
+
+    .proj-item h3 { font-size: 1.55rem; }
+    .proj-item h3 a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+    .proj-item h3 a::after { content: ''; position: absolute; inset: 0; }
+    .proj-item:hover h3 a { color: var(--accent); }
+
+    .proj-text p, .proj-side p, .proj-outcome { margin: 0; }
+    .proj-outcome { margin-top: var(--space-2) !important; max-width: 42em; }
+    .proj-tools { margin: var(--space-2) 0 0 !important; color: var(--ink-dim); }
+
+    .proj-metric { line-height: 1.35; color: var(--ink-dim); }
+    .proj-metric b { display: block; margin-bottom: 0.2rem; font: 700 1.9rem/1 var(--font-display); letter-spacing: -0.02em; color: var(--accent); }
+    .proj-period { color: var(--ink-dim); }
+    .proj-metric + .proj-period { margin-top: var(--space-2) !important; }
+
+    @media (min-width: 800px) {
+        .lead-project { grid-template-columns: 1fr 1fr; }
+        .proj-item { grid-template-columns: minmax(0, 1fr) 14.5rem; }
     }
 
-    .proj-chevron svg { width: 20px; height: 20px; }
-
-    .proj-link:hover .proj-chevron,
-    .proj-link:focus-visible .proj-chevron { color: var(--accent); transform: translateX(3px); }
-
-    .proj-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-family: var(--font-mono);
-        font-size: max(10.5px, 0.72rem);
-        letter-spacing: 0.4px;
-        color: var(--accent);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        text-decoration-thickness: 1px;
-    }
-
-    .proj-cta svg { width: 13px; height: 13px; transition: transform 0.2s var(--ease-out); }
-
-    .proj-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--space-4); }
-
-    /* A row with no page behind it: no hover, no chevron, nothing that
-       promises a destination. */
-    .proj-link.proj-link--static:hover { background: none; box-shadow: none; }
-    .proj-link.proj-link--static:hover .proj-title { color: var(--ink); }
-    .proj-link:hover .proj-cta svg { transform: translateX(3px); }
-
-    .proj-index {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--accent);
-        padding-top: 4px;
-    }
-
-    .proj-body { display: flex; flex-direction: column; gap: var(--space-3); }
-
-    .proj-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: var(--space-3);
-        flex-wrap: wrap;
-    }
-
-    .proj-title {
-        font-family: var(--font-display);
-        font-size: 1.22rem;
-        font-weight: 600;
-        color: var(--ink);
-    }
-
-    .proj-link:hover .proj-title { color: var(--accent); }
-
-    .proj-period { font-family: var(--font-mono); font-size: max(10.5px, 0.74rem); color: var(--ink-dim); }
-    .proj-outcome { color: var(--ink-dim); max-width: 72ch; }
-
-    .proj-metrics { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-
-    .proj-metric {
-        font-family: var(--font-mono);
-        font-size: max(10.5px, 0.72rem);
-        color: var(--ink-dim);
-    }
-
-    .proj-metric b { color: var(--accent); font-weight: 500; }
-
-    @media (max-width: 600px) {
-        .proj-link { grid-template-columns: 32px 1fr 20px; gap: var(--space-3); }
-        .proj-chevron svg { width: 16px; height: 16px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .proj-link, .proj-chevron, .proj-cta svg { transition: none; }
-        .proj-link:hover .proj-chevron,
-        .proj-link:focus-visible .proj-chevron,
-        .proj-link:hover .proj-cta svg { transform: none; }
+    @media (max-width: 799px) {
+        .proj-metric b { display: inline; font-size: 1.3rem; margin-right: 0.2em; }
     }
 </style>

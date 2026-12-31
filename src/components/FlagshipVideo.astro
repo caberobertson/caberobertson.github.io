@@ -1,51 +1,40 @@
 ---
 // Home-page flagship. The player itself is VideoFacade, shared with the
-// project figures so the two cannot drift apart again.
+// project figures so the two cannot drift apart.
 import VideoFacade from './VideoFacade.astro';
 
 const VIDEO_ID = 'EEg8c9FayB0';
-
-interface Props {
-    /** Section number, set by the page so the order lives in one place. */
-    index?: string;
-}
-const { index = '01' } = Astro.props;
 ---
 
-
 <section class="section flagship">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="section-index">{index}</span>
-            <h2 class="section-title">Flagship</h2>
-        </div>
-        <p class="section-sub reveal">
-            OnStar-style autonomous crash detection with AI emergency calling. Won first place,
-            the MYOSA Competition Master Award, at IEEE SENSORS 2026 in Rotterdam.
-        </p>
-
-        <div class="reveal">
-            <VideoFacade
-                videoId={VIDEO_ID}
-                title="MYOSA CrashGuard"
-                label="Play the MYOSA CrashGuard prototype demo video"
-            />
+    <div class="container flagship-grid">
+        <div class="flagship-copy">
+            <span class="badge badge--win">First place</span>
+            <h2 class="section-title">CrashGuard</h2>
+            <p>
+                OnStar-style autonomous crash detection with AI emergency calling. Won the MYOSA
+                Competition Master Award at IEEE SENSORS 2026 in Rotterdam.
+            </p>
+            <div class="btn-row">
+                <a href="/crashguard.html" class="btn btn-primary">Read the write-up</a>
+                <a href="/projects.html" class="btn">All projects</a>
+            </div>
         </div>
 
-        <div class="flagship-actions reveal">
-            <a href="/crashguard.html" class="btn btn-primary">Read the full write-up</a>
-            <a href="/projects.html" class="btn">All projects</a>
-        </div>
+        <VideoFacade
+            videoId={VIDEO_ID}
+            title="MYOSA CrashGuard"
+            label="Play the MYOSA CrashGuard prototype demo video"
+        />
     </div>
 </section>
 
 <style>
-    .flagship-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: var(--space-5);
-    }
+    .flagship-grid { display: grid; gap: var(--space-5) var(--space-7); align-items: center; }
+    .flagship-copy .section-title { margin-top: var(--space-4); font-size: clamp(2.2rem, 4.6vw, 3.2rem); letter-spacing: -0.02em; }
+    .flagship-copy p { margin: var(--space-3) 0 var(--space-5); font-size: 1.22rem; }
 
-    .flagship :global(.facade-frame) { margin-top: var(--space-5); }
+    @media (min-width: 900px) {
+        .flagship-grid { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+    }
 </style>

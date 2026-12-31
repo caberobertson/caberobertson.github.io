@@ -17,9 +17,8 @@
     "artifact": "node scripts/build-tailor-artifact.mjs"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.0",
-    "@fontsource/jetbrains-mono": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
+    "@fontsource-variable/national-park": "^6.0.2",
+    "@fontsource-variable/source-sans-3": "^6.0.2",
     "astro": "^7.2.2",
     "zod": "^4.4.3"
   },

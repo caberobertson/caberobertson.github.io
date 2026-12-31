@@ -1,15 +1,37 @@
 ---
+interface Props {
+    /** The hiring line. Off on pages written for a different reader. */
+    cta?: boolean;
+}
+const { cta = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <p>&copy; <span id="year">{year}</span> Cabe Robertson &middot; Las Cruces, NM</p>
-        <div class="footer-links">
-            <a href="https://www.linkedin.com/in/caberobertson/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="mailto:caberobertson@gmail.com">Email</a>
-            <a href="/Cabe_Robertson_Resume.pdf" target="_blank">Resume</a>
+<footer class="site-footer on-band">
+    <div class="container">
+        {cta && (
+            <div class="footer-cta">
+                <div>
+                    <h2>Hiring interns for Summer 2027?</h2>
+                    <p>The resume is one page. I usually reply within a day.</p>
+                </div>
+                <div class="btn-row">
+                    <a href="/Cabe_Robertson_Resume.pdf" target="_blank" class="btn btn-primary">Resume</a>
+                    <a href="mailto:caberobertson@gmail.com" class="btn">Email</a>
+                    <a href="https://www.linkedin.com/in/caberobertson/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+                </div>
+            </div>
+        )}
+        <div class="footer-inner">
+            <p>&copy; <span id="year">{year}</span> Cabe Robertson, Las Cruces, NM</p>
+            {!cta && (
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/caberobertson/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:caberobertson@gmail.com">Email</a>
+                    <a href="/Cabe_Robertson_Resume.pdf" target="_blank">Resume</a>
+                </div>
+            )}
+            <span class="footer-hint">Press <kbd>Ctrl</kbd> <kbd>K</kbd> to jump anywhere</span>
         </div>
-        <span class="footer-hint">press <kbd>Ctrl</kbd>+<kbd>K</kbd> to navigate</span>
     </div>
 </footer>
