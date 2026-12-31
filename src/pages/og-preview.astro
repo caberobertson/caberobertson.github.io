@@ -15,7 +15,7 @@ import { OG_CARDS } from '../lib/og';
         {OG_CARDS.map((c) => (
             <div class:list={['og-card', c.photo && `og-card--${c.photo}`]} id={`og-${c.slug}`} data-og={c.slug}>
                 {c.photo && (
-                    <img class="og-photo" src={c.photo === 'award' ? '/hero-award-1600.webp' : '/cabe-headset-1360.webp'} alt="" />
+                    <img class="og-photo" src={c.photo === 'award' ? '/cabe-award-1600.webp' : '/cabe-neuropawn-1360.webp'} alt="" />
                 )}
                 <div class="og-inner">
                     {c.badge && <span class="og-badge">{c.badge}</span>}
@@ -60,10 +60,10 @@ import { OG_CARDS } from '../lib/og';
     .og-card--award .og-inner { width: 600px; }
     .og-card--headset .og-inner { width: 600px; }
 
-    /* The last few percent of each photo is its fade onto the band. */
+    /* Each photo stands on the band without overlapping it. */
     .og-photo { position: absolute; }
-    .og-card--award .og-photo { width: 730px; right: -110px; bottom: 75px; }
-    .og-card--headset .og-photo { width: 640px; right: -60px; bottom: 91px; }
+    .og-card--award .og-photo { width: 730px; right: -110px; bottom: 112px; }
+    .og-card--headset .og-photo { width: 640px; right: -60px; bottom: 112px; }
 
     .og-badge {
         padding: 8px 20px;

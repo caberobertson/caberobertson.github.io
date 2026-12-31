@@ -4,7 +4,7 @@
 // The photo is one image with transparency. The person and the certificate are
 // sharp and solid, the IEEE SENSORS wall behind is blurred, and every edge
 // fades to nothing, so it takes on whatever ground it sits on, light or dark.
-// The coat runs on a little way into the maroon band, just above "1st place".
+// The photo stops exactly at the maroon band and never overlaps it.
 //
 // On a phone the photo comes first and the text moves onto the band, so name,
 // eligibility and the three links still clear the fold at 390x844.
@@ -14,7 +14,7 @@ const metrics = [
     { value: '$2.5M', label: 'NASA SBIR/STTR proposal co-authored' },
     { value: '~10 dB', label: 'Acoustic noise cut in a benchtop design of experiments' },
 ];
-const set = (ext: string) => [800, 1600].map((w) => `/hero-award-${w}.${ext} ${w}w`).join(', ');
+const set = (ext: string) => [800, 1600].map((w) => `/cabe-award-${w}.${ext} ${w}w`).join(', ');
 const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
 ---
 
@@ -44,10 +44,10 @@ const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
         <source type="image/avif" srcset={set('avif')} sizes={sizes} />
         <source type="image/webp" srcset={set('webp')} sizes={sizes} />
         <img
-            src="/hero-award-800.webp"
+            src="/cabe-award-800.webp"
             alt="Cabe Robertson smiling and holding the IEEE SENSORS 2026 MYOSA Competition Master Award certificate"
             width="1600"
-            height="1256"
+            height="1175"
             fetchpriority="high"
             decoding="async"
         />
@@ -86,8 +86,8 @@ const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
         justify-self: end;
         align-self: end;
         width: var(--photo);
-        /* The bottom 5% of the picture is the fade onto the band. */
-        margin-bottom: calc(var(--photo) * -0.05);
+        /* Tucked 1px under the band, so no hairline shows between them. */
+        margin-bottom: -1px;
         position: relative;
         z-index: 1;
         pointer-events: none;
@@ -96,6 +96,8 @@ const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
 
     .hero-numbers {
         grid-column: 1 / -1;
+        position: relative;
+        z-index: 2;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: var(--space-5) var(--space-6);
@@ -124,7 +126,7 @@ const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
         .hero { grid-template-columns: minmax(0, 1fr); --photo: 116vw; }
 
         /* A little wider than the screen, so only the faded sides are lost. */
-        .hero-photo { grid-column: 1; justify-self: start; margin-left: -8vw; margin-top: -1.5rem; }
+        .hero-photo { grid-column: 1; justify-self: start; margin-left: -8vw; }
 
         .hero-text {
             grid-column: 1;
@@ -132,7 +134,6 @@ const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
             padding: var(--space-5) var(--gutter) var(--space-4);
             background: var(--band);
             color: var(--band-ink);
-            z-index: auto;
         }
 
         .scan-name { font-size: clamp(2.2rem, 11.5vw, 4rem); white-space: nowrap; }

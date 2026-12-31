@@ -56,13 +56,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <picture class="contact-photo">
-            <source type="image/avif" srcset="/cabe-headset-680.avif 680w, /cabe-headset-1360.avif 1360w" sizes="(max-width: 899px) 100vw, 520px" />
-            <source type="image/webp" srcset="/cabe-headset-680.webp 680w, /cabe-headset-1360.webp 1360w" sizes="(max-width: 899px) 100vw, 520px" />
+            <source type="image/avif" srcset="/cabe-neuropawn-680.avif 680w, /cabe-neuropawn-1360.avif 1360w" sizes="(max-width: 899px) 100vw, 520px" />
+            <source type="image/webp" srcset="/cabe-neuropawn-680.webp 680w, /cabe-neuropawn-1360.webp 1360w" sizes="(max-width: 899px) 100vw, 520px" />
             <img
-                src="/cabe-headset-680.webp"
+                src="/cabe-neuropawn-680.webp"
                 alt="Cabe Robertson giving a thumbs up in a NeuroPawn EEG headset, with live EEG traces on a laptop"
                 width="1360"
-                height="1204"
+                height="1158"
                 decoding="async"
             />
         </picture>
@@ -71,14 +71,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-    /* Same treatment as the home hero: blurred room, faded edges, and the last
-       of the table fades onto the footer band. */
+    /* Same treatment as the home hero: blurred room, faded edges, and a clean
+       stop at the footer band. */
     .contact { display: grid; overflow-x: clip; }
     .contact-grid { display: grid; gap: var(--space-6) var(--space-7); }
     .contact-copy { padding-bottom: var(--space-7); }
     .contact-list { max-width: 40rem; }
     .contact-facts { list-style: none; margin: var(--space-5) 0 0; padding: 0; color: var(--ink-dim); display: grid; gap: var(--space-1) var(--space-6); }
-    .contact-photo { justify-self: center; align-self: end; width: 100%; max-width: 30rem; margin-bottom: -1.3rem; position: relative; z-index: 1; pointer-events: none; }
+    .contact-photo { justify-self: center; align-self: end; width: 100%; max-width: 30rem; pointer-events: none; }
     .contact-photo img { display: block; width: 100%; }
 
     @media (min-width: 560px) { .contact-facts { grid-template-columns: auto auto; justify-content: start; } }

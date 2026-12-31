@@ -67,11 +67,11 @@ and never hotlinked: **National Park** for headings, names and buttons, and
 
 ### Blended photos
 
-`public/hero-award-*` (home), `cabe-headset-*` (contact), `neuropawn-poster-*`
+`public/cabe-award-*` (home), `cabe-neuropawn-*` (contact), `neuropawn-poster-*`
 (NeuroPawn write-up) and `resume-workshop-*` (experience) are single images with transparency: the subject is sharp and solid, the room behind is
 blurred and part transparent, and every edge fades to nothing. They sit on
-either theme without a visible frame. On home and contact the bottom few percent is a fade
-onto the maroon band, which the CSS overlaps with a negative margin.
+either theme without a visible frame. On home and contact the photo stops at
+the top of the maroon band and does not overlap it.
 
 ## Features
 
