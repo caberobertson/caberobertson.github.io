@@ -111,7 +111,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <p class="section-sub">Beyond internships, I lead initiatives that connect students with industry and grow our engineering community.</p>
 
                 <div class="log log--first">
-                    <article class="log-entry">
+                    <article class="log-entry log-entry--photo">
                         <div class="log-side">
                             <p class="log-date">Oct 2024 – Present</p>
                             <p>Chair since Nov 2026</p>
@@ -131,6 +131,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                                 <li>Hosted a pre-career-fair resume workshop, represented the chapter at the IEEE Rising Stars Conference 2026, and demonstrated a Brain–Computer Interface kit at the El Paso Science Festival 2026</li>
                             </ul>
                         </div>
+                        <picture class="log-photo">
+                            <source type="image/avif" srcset="/resume-workshop-600.avif 600w, /resume-workshop-1200.avif 1200w" sizes="320px" />
+                            <source type="image/webp" srcset="/resume-workshop-600.webp 600w, /resume-workshop-1200.webp 1200w" sizes="320px" />
+                            <img
+                                src="/resume-workshop-600.webp"
+                                alt="Cabe Robertson adjusting glasses to read a printed resume at a resume workshop"
+                                width="1200"
+                                height="1260"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </picture>
                     </article>
                 </div>
             </div>
@@ -140,4 +152,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
     .log--first { margin-top: var(--space-7); }
+
+    /* Stands in the space under the dates; after the text on a phone. */
+    .log-photo { display: block; width: min(100%, 20rem); margin: 0 auto; }
+    .log-photo img { display: block; width: 100%; height: auto; }
+
+    @media (min-width: 900px) {
+        .log-entry--photo { grid-template-rows: auto 1fr; }
+        .log-entry--photo .log-body { grid-column: 2; grid-row: 1 / 3; }
+        .log-photo { grid-column: 1; grid-row: 2; align-self: end; width: 118%; margin: 0 0 0 -12%; }
+    }
 </style>

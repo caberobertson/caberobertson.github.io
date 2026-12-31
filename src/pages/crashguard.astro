@@ -38,11 +38,24 @@ const schema = graph(
 
 <main id="main">
     <div class="container">
-        <div class="page-head">
+        <div class="page-head cg-head">
+            <div>
             <a href="/projects.html" class="doc-back">&larr; Projects</a>
             <div><span class="badge badge--win">First place, IEEE SENSORS 2026</span></div>
             <h1>MYOSA CrashGuard</h1>
             <p class="lead">Autonomous crash detection with AI emergency calling, an OnStar-style guardian built on the MYOSA Mini kit and demonstrated on an RC car.</p>
+            </div>
+            <picture class="cg-car">
+                <source type="image/avif" srcset="/crashguard-car-540.avif 540w, /crashguard-car-1079.avif 1079w" sizes="(max-width: 899px) 100vw, 560px" />
+                <source type="image/webp" srcset="/crashguard-car-540.webp 540w, /crashguard-car-1079.webp 1079w" sizes="(max-width: 899px) 100vw, 560px" />
+                <img
+                    src="/crashguard-car-540.webp"
+                    alt="The CrashGuard demo car: an orange RC car with a red circuit board and wiring in its open cabin, a battery board with a green light on the rear deck, and the opened controller beside it"
+                    width="1079"
+                    height="745"
+                    decoding="async"
+                />
+            </picture>
         </div>
 
         <dl class="facts facts--cols cg-facts">
@@ -425,4 +438,18 @@ const schema = graph(
 
 <style>
     .cg-facts { margin-top: var(--space-6); }
+
+    /* The demo car, blended into the page like the home photo. Its edges are
+       already transparent, so it can run past the column. */
+    .cg-car img { display: block; width: 100%; height: auto; }
+
+    @media (min-width: 900px) {
+        .cg-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); gap: var(--space-5); align-items: center; }
+        .cg-car { margin: calc(var(--space-6) * -1) -2.5rem calc(var(--space-5) * -1) 0; }
+        .cg-facts { margin-top: var(--space-5); }
+    }
+
+    @media (max-width: 899px) {
+        .cg-car { display: block; max-width: 34rem; margin: var(--space-4) calc(var(--gutter) * -0.6) 0; }
+    }
 </style>

@@ -67,10 +67,10 @@ and never hotlinked: **National Park** for headings, names and buttons, and
 
 ### Blended photos
 
-`public/hero-table-*` (home) and `public/cabe-award-*` (contact) are single
-images with transparency: the subject is sharp and solid, the room behind is
+`public/hero-table-*` (home), `cabe-award-*` (contact), `crashguard-car-*`
+(CrashGuard) and `resume-workshop-*` (experience) are single images with transparency: the subject is sharp and solid, the room behind is
 blurred and part transparent, and every edge fades to nothing. They sit on
-either theme without a visible frame. The bottom few percent of each is a fade
+either theme without a visible frame. On home and contact the bottom few percent is a fade
 onto the maroon band, which the CSS overlaps with a negative margin.
 
 ## Features
