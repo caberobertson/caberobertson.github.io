@@ -1,11 +1,10 @@
 ---
 // Hero. The seven-second read, with the photo as part of the page.
 //
-// The photo is one image with transparency. He and the table are sharp and
-// solid, the crowd behind is blurred and part transparent, and every edge
+// The photo is one image with transparency. The person and the certificate are
+// sharp and solid, the IEEE SENSORS wall behind is blurred, and every edge
 // fades to nothing, so it takes on whatever ground it sits on, light or dark.
-// His shirt runs on a little way into the maroon band underneath, which is
-// the shirt's own colour.
+// The coat runs on a little way into the maroon band, just above "1st place".
 //
 // On a phone the photo comes first and the text moves onto the band, so name,
 // eligibility and the three links still clear the fold at 390x844.
@@ -15,7 +14,7 @@ const metrics = [
     { value: '$2.5M', label: 'NASA SBIR/STTR proposal co-authored' },
     { value: '~10 dB', label: 'Acoustic noise cut in a benchtop design of experiments' },
 ];
-const set = (ext: string) => [800, 1200, 2000].map((w) => `/hero-table-${w}.${ext} ${w}w`).join(', ');
+const set = (ext: string) => [800, 1600].map((w) => `/hero-award-${w}.${ext} ${w}w`).join(', ');
 const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
 ---
 
@@ -45,10 +44,10 @@ const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
         <source type="image/avif" srcset={set('avif')} sizes={sizes} />
         <source type="image/webp" srcset={set('webp')} sizes={sizes} />
         <img
-            src="/hero-table-1200.webp"
-            alt="Cabe Robertson wiring a 3D-printed EEG headset at a table, with IEEE and NMSU Electrical and Computer Engineering sashes and a breadboard laid out in front of it"
-            width="2000"
-            height="1570"
+            src="/hero-award-800.webp"
+            alt="Cabe Robertson smiling and holding the IEEE SENSORS 2026 MYOSA Competition Master Award certificate"
+            width="1600"
+            height="1256"
             fetchpriority="high"
             decoding="async"
         />
@@ -116,7 +115,7 @@ const sizes = '(max-width: 768px) 116vw, (max-width: 1300px) 61vw, 820px';
     }
 
     /* Between phone and laptop the photo slides right, so only its faded edge
-       is lost and the text keeps clear of the table. */
+       is lost and the text keeps clear of the photo. */
     @media (min-width: 769px) and (max-width: 1100px) {
         .hero-photo { margin-right: -7vw; }
     }

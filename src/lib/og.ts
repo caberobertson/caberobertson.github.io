@@ -18,7 +18,7 @@ export interface OgCard {
     /** Facts along the maroon band, e.g. headline numbers. */
     facts: string[];
     /** Which blended photo stands on the band, if any. */
-    photo?: 'table' | 'award';
+    photo?: 'award' | 'headset';
 }
 
 export const OG_CARDS: OgCard[] = [
@@ -27,7 +27,7 @@ export const OG_CARDS: OgCard[] = [
         title: 'Cabe Robertson',
         subtitle: 'RF, embedded, sensor fusion and simulation. Seeking a Summer 2027 internship.',
         facts: ['1st place, IEEE MYOSA 6.0', 'U.S. Person, ITAR/EAR eligible', 'Grad May 2028'],
-        photo: 'table',
+        photo: 'award',
     },
     {
         slug: 'projects',
@@ -60,7 +60,7 @@ export const OG_CARDS: OgCard[] = [
         title: 'Available Summer 2027',
         subtitle: 'Las Cruces, NM, and open to relocation. U.S. Person, ITAR/EAR eligible.',
         facts: ['caberobertson@gmail.com', 'linkedin.com/in/caberobertson'],
-        photo: 'table',
+        photo: 'headset',
     },
 ];
 

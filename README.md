@@ -50,7 +50,7 @@ The site root canonicalises to `/`, not `/index.html`.
 ## Design system
 
 Tokens live in `src/styles/tokens.css` and are the single source of truth. The
-colours come from the hero photo: the maroon of the shirt, the gold and blue of
+colours come from `public/photo4.jpg`: the maroon of the shirt, the gold and blue of
 the chapter sashes. Light is the base; `[data-theme='dark']` overrides it.
 
 | Token | Light | Dark | Role |
@@ -67,7 +67,7 @@ and never hotlinked: **National Park** for headings, names and buttons, and
 
 ### Blended photos
 
-`public/hero-table-*` (home), `cabe-award-*` (contact), `neuropawn-poster-*`
+`public/hero-award-*` (home), `cabe-headset-*` (contact), `neuropawn-poster-*`
 (NeuroPawn write-up) and `resume-workshop-*` (experience) are single images with transparency: the subject is sharp and solid, the room behind is
 blurred and part transparent, and every edge fades to nothing. They sit on
 either theme without a visible frame. On home and contact the bottom few percent is a fade
