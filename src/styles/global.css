@@ -332,7 +332,6 @@ main { flex: 1 0 auto; }
 }
 
 .footer-cta h2 { color: var(--band-ink); font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
-.footer-cta p { margin: var(--space-2) 0 0; }
 
 .footer-inner {
     display: flex;
