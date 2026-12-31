@@ -19,7 +19,20 @@ const maxBar = bars.length ? Math.max(...bars.map((b) => b.value)) : 1;
 
 {kind === 'image' && (
     <figure class="pfig">
-        <img src={data.src} alt={data.alt} width={data.width} height={data.height} loading="lazy" />
+        {data.blend ? (
+            <picture class="pfig-blend">
+                {['avif', 'webp'].map((ext) => (
+                    <source
+                        type={`image/${ext}`}
+                        srcset={data.widths.map((w: number) => `${data.blend}-${w}.${ext} ${w}w`).join(', ')}
+                        sizes="(max-width: 999px) 100vw, 810px"
+                    />
+                ))}
+                <img src={`${data.blend}-${data.widths[0]}.webp`} alt={data.alt} width={data.width} height={data.height} />
+            </picture>
+        ) : (
+            <img src={data.src} alt={data.alt} width={data.width} height={data.height} loading="lazy" />
+        )}
         {data.caption && <figcaption>{data.caption}</figcaption>}
     </figure>
 )}
@@ -97,6 +110,8 @@ const maxBar = bars.length ? Math.max(...bars.map((b) => b.value)) : 1;
 <style>
     .pfig { margin: 0; }
     .pfig img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+    /* Its own edges are the frame. */
+    .pfig-blend img { border-radius: 0; }
     .pfig-pair { display: grid; gap: var(--space-4); }
     .pfig figcaption { margin-top: var(--space-3); max-width: 44em; color: var(--ink-dim); font-size: 1.05rem; line-height: 1.45; }
     .pfig-colhead { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }

@@ -17,7 +17,9 @@ artifacts: []
 figure: image
 figureData:
   caption: "Capstone meet and greet, recruiting the team and running the NeuroPawn headset live at the poster."
-  src: "/photo6.jpg"
+  # Transparent photo that fades into the page: /neuropawn-poster-{700,1400}.{avif,webp}
+  blend: "/neuropawn-poster"
+  widths: [700, 1400]
   alt: "Cabe Robertson wearing a NeuroPawn EEG headset beside a poster titled Design and Validation of a Low-Cost EEG Electrode for Brain-Computer Interfaces, with live EEG traces on the laptop in front of him"
   width: 1400
   height: 1050
