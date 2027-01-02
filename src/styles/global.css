@@ -75,6 +75,11 @@ main { flex: 1 0 auto; }
 
 .skip-link:focus { left: 0; }
 
+/* ---------- Announcement banner ---------- */
+.site-banner { background: var(--band); }
+.site-banner p { margin-block: 0; padding-block: 12px; text-align: center; font-size: calc(1.05rem / var(--scale)); line-height: 1.4; }
+.site-banner.on-band a:not(.btn) { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---------- Navigation ---------- */
 .site-nav {
     position: sticky;
@@ -448,5 +453,5 @@ main { flex: 1 0 auto; }
 
 /* ---------- Print ---------- */
 @media print {
-    .site-nav, .site-footer, #back-to-top, .strip-nav { display: none; }
+    .site-banner, .site-nav, .site-footer, #back-to-top, .strip-nav { display: none; }
 }

@@ -112,6 +112,14 @@ const ogImage = ogImageFor(ogCard, Astro.site!);
     {/* The 404 has no nav to skip past, so it gets no skip link. */}
     {chrome && <a class="skip-link" href="#main">Skip to content</a>}
 
+    {/* CES 2027 banner. Scrolls away; the nav below it stays sticky. Delete
+        this block and .site-banner in global.css to take it down. */}
+    {chrome && (
+        <div class="site-banner on-band">
+            <p class="container">For if you met me at CES, here's a link to the <a href="/IEEE_NMSU_Sponsorship_Packet.pdf" target="_blank">IEEE NMSU sponsorship packet</a>.</p>
+        </div>
+    )}
+
     {chrome && <SiteNav />}
 
     <slot />
