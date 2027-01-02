@@ -4,7 +4,7 @@ outcome: A computer-vision pipeline that detects faces and drives pan-tilt servo
 status: complete
 period: "2025"
 order: 9
-audiences: [bigtech, neurotech]
+audiences: [robotics, neurotech]
 tags: [Python, OpenCV, Arduino, Pan-Tilt Servos, Serial]
 metrics:
   - { value: "~30 FPS", label: "sustained on constrained hardware" }

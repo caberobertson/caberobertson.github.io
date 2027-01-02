@@ -130,7 +130,7 @@
         { label: 'CrashGuard documentation', icon: icons.zap, keywords: 'crashguard crash guard myosa in progress wip esp32 ble twilio claude accelerometer emergency detection', run: go('/crashguard.html') },
         { label: 'Go to Contact', icon: icons.mail, keywords: 'contact connect reach', run: go('/contact.html') },
         { label: 'Filter projects: defense & aerospace', icon: icons.cpu, keywords: 'lens filter defense aerospace rf electronic warfare uas itar clearance', run: go('/projects.html?lens=defense') },
-        { label: 'Filter projects: big tech hardware', icon: icons.cpu, keywords: 'lens filter big tech hardware embedded firmware bring-up test doe', run: go('/projects.html?lens=bigtech') },
+        { label: 'Filter projects: physical AI & robotics', icon: icons.cpu, keywords: 'lens filter physical ai robotics robot isaac sim synthetic data simulation autonomous motor', run: go('/projects.html?lens=robotics') },
         { label: 'Filter projects: neurotech & BCI', icon: icons.cpu, keywords: 'lens filter neurotech bci eeg biopotential brain computer interface', run: go('/projects.html?lens=neurotech') },
         { label: 'Resume Tailor (job posting to LaTeX resume)', icon: icons.file, keywords: 'resume tailor job posting latex ats cover application tool', run: go('/resume-tailor.html') },
         { label: 'Download Resume (PDF)', icon: icons.file, keywords: 'resume cv pdf download', run: () => window.open('/Cabe_Robertson_Resume.pdf', '_blank') },

@@ -4,7 +4,7 @@ outcome: Generating synthetic training data of meteoroid crater damage on satell
 status: active
 period: 2026 - Present
 order: 2
-audiences: [bigtech, defense]
+audiences: [robotics, defense]
 context: Emerging Technology Ventures (ETV America)
 tags: [NVIDIA Isaac Sim, Synthetic Data Generation, Simulation, Autonomous Inspection]
 metrics: []

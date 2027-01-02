@@ -4,7 +4,7 @@ outcome: An obstacle-avoidance control loop refined over repeated trials to a 10
 status: complete
 period: "2025"
 order: 10
-audiences: [bigtech, defense]
+audiences: [robotics, defense]
 tags: [Arduino, C++, Ultrasonic Sensors, Control Logic]
 metrics:
   - { value: "100%", label: "obstacle-avoidance rate in testing" }

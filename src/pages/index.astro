@@ -45,7 +45,11 @@ const personSchema = {
 // each, read from the collection so the list can never go stale.
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const audiences = LENSES.filter((l) => l.id !== 'all').map((l) => {
-    const items = projects.filter((p) => (p.data.audiences as readonly string[]).includes(l.id));
+    const lead: readonly string[] = 'lead' in l ? l.lead : [];
+    const rank = (id: string) => (lead.includes(id) ? lead.indexOf(id) : lead.length);
+    const items = projects
+        .filter((p) => (p.data.audiences as readonly string[]).includes(l.id))
+        .sort((a, b) => rank(a.id) - rank(b.id));
     return { ...l, total: items.length, first: items.slice(0, 3).map((p) => p.data.title) };
 });
 

@@ -30,7 +30,8 @@ const projects = defineCollection({
         period: z.string().optional(),
         /** Sort key, newest first. */
         order: z.number(),
-        audiences: z.array(z.enum(['defense', 'bigtech', 'neurotech'])).min(1),
+        /** Empty is fine: the project then shows under "All work" only. */
+        audiences: z.array(z.enum(['defense', 'robotics', 'neurotech'])),
         tags: z.array(z.string()).min(1),
         /** Context line: employer, competition, course. */
         context: z.string().optional(),

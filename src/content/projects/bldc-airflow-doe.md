@@ -4,7 +4,7 @@ outcome: Reverse-engineered a commercial BLDC blower, added speed control it shi
 status: complete
 period: Mar 2026 - May 2026
 order: 6
-audiences: [bigtech, defense]
+audiences: [robotics, defense]
 context: GILZ LLC
 role: Electrical Engineering Intern
 tags: [ESP32, BLDC, PWM, Design of Experiments, Acoustics]

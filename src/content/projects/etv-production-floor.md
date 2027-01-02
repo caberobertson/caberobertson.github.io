@@ -4,7 +4,7 @@ outcome: Stood up a company's UAS production floor end to end, from AutoCAD layo
 status: active
 period: Jul 2026 - Present
 order: 4
-audiences: [defense]
+audiences: [defense, robotics]
 context: Emerging Technology Ventures (ETV America)
 role: Solely responsible for the buildout
 tags: [Unmanned Systems, AutoCAD, Procurement, Blue UAS / NDAA, NASA SBIR]

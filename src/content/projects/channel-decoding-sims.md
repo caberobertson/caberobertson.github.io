@@ -4,7 +4,7 @@ outcome: Python simulations validating bit-error-rate performance across encodin
 status: complete
 period: Aug 2025 - Feb 2026
 order: 7
-audiences: [bigtech, defense]
+audiences: [defense]
 context: Mitchell Coding Group, NMSU
 role: Research Assistant
 tags: [Python, MATLAB, Channel Coding, BER Analysis, Linear Algebra]

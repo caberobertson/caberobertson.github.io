@@ -4,7 +4,7 @@ outcome: A VHDL display driver decoding all 16 BCD/HEX inputs, with the Boolean 
 status: complete
 period: "2025"
 order: 11
-audiences: [bigtech]
+audiences: []
 tags: [VHDL, FPGA, Digital Logic, Karnaugh Maps]
 metrics:
   - { value: "16", label: "input codes decoded, 0-9 and A-F" }

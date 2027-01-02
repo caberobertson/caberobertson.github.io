@@ -17,9 +17,11 @@ export const LENSES = [
         blurb: 'RF and electronic warfare, unmanned systems, ITAR-aware production.',
     },
     {
-        id: 'bigtech',
-        label: 'Big tech hardware',
-        blurb: 'Embedded firmware, board bring-up, test and design of experiments.',
+        id: 'robotics',
+        label: 'Physical AI & robotics',
+        blurb: 'Isaac Sim and synthetic training data, autonomous obstacle avoidance, sensor fusion, motor drive.',
+        // Named first on the home page, ahead of the usual newest-first order.
+        lead: ['synthetic-inspection-data', 'obstacle-avoidance-robot', 'crashguard'],
     },
     {
         id: 'neurotech',

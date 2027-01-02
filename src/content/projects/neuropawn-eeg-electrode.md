@@ -4,7 +4,7 @@ outcome: Initiated the partnership with NeuroPawn Biotechnologies, wrote the pro
 status: active
 period: 2026 - 2027
 order: 3
-audiences: [neurotech, bigtech]
+audiences: [neurotech]
 context: NeuroPawn Biotechnologies, senior capstone at New Mexico State University
 role: Team lead, 5-person team
 tags: [EEG, Dry Electrodes, BCI, Signal Processing, Materials, Additive Manufacturing]

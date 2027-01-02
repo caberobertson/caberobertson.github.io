@@ -53,7 +53,9 @@
     };
 
     const fromUrl = () => {
-        const v = new URLSearchParams(location.search).get('lens');
+        let v = new URLSearchParams(location.search).get('lens');
+        // This lens used to be called "Big tech hardware". Old links still work.
+        if (v === 'bigtech') v = 'robotics';
         return v && known.has(v) ? v : 'all';
     };
 

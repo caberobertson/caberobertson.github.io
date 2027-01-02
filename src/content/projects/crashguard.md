@@ -4,7 +4,7 @@ outcome: Autonomous crash detection with AI emergency calling. Won the MYOSA Com
 status: complete
 period: "2026"
 order: 1
-audiences: [defense, neurotech, bigtech]
+audiences: [defense, neurotech, robotics]
 context: IEEE Sensors Council MYOSA 6.0, New Mexico State University
 role: Team lead, 4-person team
 tags: [ESP32, MPU6050, Sensor Fusion, BLE, Python, Twilio Voice, Claude API]
